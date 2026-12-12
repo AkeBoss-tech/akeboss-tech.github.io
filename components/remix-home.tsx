@@ -1,3 +1,4 @@
+import { Motto } from './motto'
 import { SiteIcon } from '@/components/site-icon'
 import Link from 'next/link'
 import { getRelatedWikiPages } from '@/lib/wiki'
@@ -50,6 +51,7 @@ export function RemixHome() {
       </div>
       <PhotoStack />
     </section>
+    <Motto />
     <section id="work">
       <div className="remix-heading"><h2>Selected work</h2><Link href="/projects">All projects <SiteIcon name="arrow" /></Link></div>
       <div className="remix-picks">

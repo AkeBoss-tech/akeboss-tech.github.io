@@ -4,11 +4,11 @@
   --text:#f6f7ff;
   --text-muted:#c0c7db;
   --text-soft:#aab5cd;
-  --accent:#b2a4ff;
+  --accent:#81bdff;
   --signal:var(--accent);
   --signal-text:var(--accent);
-  --glass:rgba(19,24,43,.77);
-  --wash:rgba(154,165,255,.055);
+  --glass:rgba(14,26,44,.77);
+  --wash:rgba(108,178,255,.055);
   --line:color-mix(in srgb,var(--text) 15%,transparent);
   --panel-soft-bg:var(--glass);
   --panel-bg:var(--glass);
@@ -21,11 +21,11 @@
 }
 [data-theme=light] .remix {
   --bg:#f8faff;--text:#10172b;--text-muted:#404b64;--text-soft:#4a566f;
-  --accent:#5644be;--glass:rgba(255,255,255,.75);--wash:#7973d311;
+  --accent:#145db1;--glass:rgba(255,255,255,.75);--wash:#1973d311;
 }
 .remix-field {
   position:absolute;inset:0 0 auto;height:640px;pointer-events:none;
-  background:radial-gradient(ellipse 49% 72% at 77% 50%,#7853ff54,transparent),
+  background:radial-gradient(ellipse 49% 72% at 77% 50%,#137af65c,transparent),
     radial-gradient(ellipse 42% 52% at 31% 68%,#1766bc40,transparent);
   mask-image:linear-gradient(black 58%,transparent);
   opacity:.67;
@@ -231,7 +231,7 @@
 .photo-notes img {width:100%;height:180px;object-fit:cover;border-radius:14px;margin-bottom:12px}
 .photo-notes a:hover {color:var(--accent)}
 .remix[data-route=background] .bg-content-wrapper {font-family:var(--font-plex-sans),sans-serif;letter-spacing:-.05em}
-.remix[data-route=background] main>div:first-child {background:radial-gradient(ellipse at 50% 40%,#37336d,#090c16 70%)!important}
+.remix[data-route=background] main>div:first-child {background:radial-gradient(ellipse at 50% 40%,#123968,#090c16 70%)!important}
 .remix .mood-tile {border-radius:14px}
 .tile-caption {position:absolute;inset:auto 0 0;padding:40px 16px 12px;background:linear-gradient(transparent,#040712ed);pointer-events:none}
 [data-route=contact] .panel.contact-glow-button {position:relative;padding:22px}
@@ -368,3 +368,21 @@
   .home-film {gap:7px}
   .home-film img {border-radius:7px}
 }
+
+.home-motto {position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(415px,69svh,740px);padding:84px 0}
+.home-motto canvas {position:absolute;left:50%;top:-12%;width:100vw;height:124%;z-index:-1;pointer-events:none;transform:translateX(-50%);mask-image:linear-gradient(transparent,#000 26%,#000 74%,transparent);background:radial-gradient(ellipse at 28% 38%,#19537552,transparent 54%),radial-gradient(ellipse at 80% 68%,#2e583732,transparent 52%)}
+.home-motto>div {position:relative;background:radial-gradient(ellipse closest-side,#050c10ed,#050c1080 78%,transparent);text-shadow:0 2px 12px #050c10}
+.home-motto .eyebrow {margin-bottom:26px;letter-spacing:.24em;color:var(--text-muted)}
+.home-motto h2.gd-manifesto {font:300 min(5.15vw,65px)/1.28 var(--font-inconsolata),monospace;letter-spacing:-.045em}
+.home-motto .gd-manifesto em {text-shadow:none}
+.home-motto .gd-manifesto-mark {color:#94baff}
+@media (max-width:740px) {
+  .home-motto h2.gd-manifesto {font-size:8.9vw;line-height:1.14}
+  .home-motto .gd-manifesto-line + .gd-manifesto-line {margin-top:.62em}
+  .home-motto .gd-manifesto-line em {white-space:nowrap}
+  .home-motto canvas {opacity:.7}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .home-motto canvas {animation:field-drift 18s ease-in-out infinite alternate}
+}
+@keyframes field-drift {from {transform:translate(-50%,-3%)} to {transform:translate(-50%,3%)}}

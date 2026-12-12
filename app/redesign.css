@@ -551,7 +551,7 @@ html {
 .lt-spine-fill {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, hsl(200 90% 60%), var(--signal) 45%, hsl(268 85% 70%) 100%);
+  background: linear-gradient(180deg, hsl(200 90% 60%), var(--signal) 45%, hsl(218 88% 65%) 100%);
   transform-origin: 50% 0;
 }
 

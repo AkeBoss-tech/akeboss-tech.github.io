@@ -6,6 +6,7 @@ import { useTheme } from 'next-themes'
 import posthog from 'posthog-js'
 
 import { ContactIconLinks } from '@/components/contact-icon-links'
+import { MottoTitle } from './motto'
 import { GradientDescentBackground } from '@/components/gradient-descent-background'
 import { HomeIntroLines } from '@/components/home-intro-lines'
 import { ResponsiveImage } from '@/components/responsive-image'
@@ -565,7 +566,7 @@ function HomeGradientDescentStage({ points, topBackgroundRef }: HomeGradientDesc
   const gradientRef = useRef<HTMLDivElement | null>(null)
   const scrollLabelRef = useRef<HTMLDivElement | null>(null)
   const [sceneReady, setSceneReady] = useState(false)
-  const headlineText = '“Make machines that make things. Take actions that enable action.”'
+
   const { forcedTheme, resolvedTheme } = useTheme()
   const currentTheme = (forcedTheme ?? resolvedTheme) === 'light' ? 'light' : 'dark'
 
@@ -922,16 +923,8 @@ function HomeGradientDescentStage({ points, topBackgroundRef }: HomeGradientDesc
       <div className="gd-overlay">
         <section ref={heroRef} className="gd-hero" id="top">
           <div className="gd-hero-inner">
-            <p className="gd-eyebrow">Current work</p>
-            <h2 className="gd-hero-title gd-manifesto" aria-label={headlineText}>
-              <span className="gd-manifesto-line" aria-hidden="true">
-                <span className="gd-manifesto-mark">“</span>Make machines that <em>make things.</em>
-              </span>
-              <span className="gd-manifesto-line" aria-hidden="true">
-                Take actions that <em>enable action.</em><span className="gd-manifesto-mark">”</span>
-              </span>
-            </h2>
-            <p>What I&apos;m building and researching now.</p>
+            <p className="gd-eyebrow">My motto</p>
+            <MottoTitle />
           </div>
         </section>
 
