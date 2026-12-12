@@ -3,6 +3,17 @@
   "slug": "real-time-transit-data-collection-loops",
   "title": "Real-Time Transit Data Collection Loops",
   "subtitle": "A polling loop turns a changing vehicle feed into an auditable historical time series.",
+  "lesson": {
+    "question": "How fresh is a response that arrived just now?",
+    "idea": "A collection timestamp tells you when the client received a record. The vehicle timestamp tells you when the underlying observation occurred. A responsive endpoint can repeatedly serve an old position.",
+    "prompt": "A reply arrives at 12:00:02 with a position measured at 11:59:32. How old is the observation on arrival?",
+    "choices": [
+      "2 seconds",
+      "30 seconds"
+    ],
+    "correct": 1,
+    "reason": "Two seconds could be the request duration. The age of the measurement includes the 28 seconds that elapsed before the request began at noon."
+  },
   "domain": "Data systems",
   "difficulty": "Foundational",
   "summary": "The Rutgers Bus Analysis project polled the unofficial PassioGO API every 30 seconds from an Azure VM, collecting approximately 300,000+ observations and more than 100 MB over one week.",

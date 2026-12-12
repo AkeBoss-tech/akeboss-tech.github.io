@@ -3,6 +3,18 @@
   "slug": "stereo-vision-disparity-maps",
   "title": "Stereo Vision and Disparity Maps",
   "subtitle": "Calibrated stereo turns horizontal correspondence shifts into metric depth, with uncertainty that grows as disparity shrinks.",
+  "lesson": {
+    "question": "Why does a one-pixel error matter more far away?",
+    "idea": "In a rectified stereo pair, disparity is the horizontal shift of a matched point. Depth equals focal length times camera separation divided by disparity. When the shift is small, a single pixel is a large share of it.",
+    "prompt": "A rig gives 3 meters at 28 pixels of disparity. What depth corresponds to 14 pixels?",
+    "choices": [
+      "6 meters",
+      "1.5 meters"
+    ],
+    "correct": 0,
+    "reason": "The calibration stays fixed, so depth times disparity stays at 84 meter-pixels. Halving disparity doubles depth. Compare a one-pixel change at each distance.",
+    "demo": true
+  },
   "domain": "Computer vision",
   "difficulty": "Intermediate",
   "summary": "Build the geometry behind disparity, follow calibration and rectification through depth conversion, and diagnose matching, scale, occlusion, and evaluation failures.",

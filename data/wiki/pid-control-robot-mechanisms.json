@@ -3,6 +3,17 @@
   "slug": "pid-control-robot-mechanisms",
   "title": "PID Control for Robot Mechanisms",
   "subtitle": "PID control pushes a mechanism toward a setpoint by reacting to present, accumulated, and changing error.",
+  "lesson": {
+    "question": "Why can a controller ease off before reaching its target?",
+    "idea": "Position error tells you how far remains. Its rate of change tells you how quickly the gap is closing. A derivative term can reduce the command while the proportional term still asks for forward motion.",
+    "prompt": "Error falls from 10° to 8° in 0.02 seconds. What is the average rate of change?",
+    "choices": [
+      "+400° per second",
+      "−100° per second"
+    ],
+    "correct": 1,
+    "reason": "The change is 8 minus 10. Divide by the elapsed time to get −100. Dividing the remaining error by time ignores where the previous sample started."
+  },
   "domain": "Controls",
   "difficulty": "Intermediate",
   "summary": "A practical mental model for position and velocity feedback, grounded in Team 1257's pivot, shooter, intake, and drivetrain work.",

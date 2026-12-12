@@ -1,6 +1,6 @@
 ---
 title: "FlaminGo! — Your Personal Bone Health Companion"
-excerpt: "An iOS app empowering women 50+ to build stronger bones and prevent falls using Vision AI for posture analysis and HealthKit for movement tracking. Built for HealthHack2025."
+excerpt: "A hackathon iOS prototype exploring movement tracking, posture feedback, and bone-health support for women over 50."
 image: "/images/portfolio/flamingo/image.png"
 collection: portfolio
 date: 2025-10-18

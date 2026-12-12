@@ -3,6 +3,17 @@
   "slug": "godot-vehiclebody3d-racing-physics",
   "title": "Godot VehicleBody3D Racing Physics",
   "subtitle": "A racing game feels right when engine force, steering, friction, suspension, and track design reinforce each other.",
+  "lesson": {
+    "question": "Why can identical steering inputs produce different corners?",
+    "idea": "Vehicle position depends on how far the car travels while its heading changes. Comparing two runs at the same point on the track makes it easier to separate an entry-speed problem from a steering problem.",
+    "prompt": "A car runs wide after two settings change. Which comparison isolates the effect of speed?",
+    "choices": [
+      "Change steering and speed together",
+      "Replay the same steering input at two entry speeds"
+    ],
+    "correct": 1,
+    "reason": "Holding steering fixed makes the entry speed the main difference. Record the path through the corner so a faster lap cannot hide a wider turn."
+  },
   "domain": "Game engineering",
   "difficulty": "Intermediate",
   "summary": "The Kenny Racing project used Godot VehicleBody3D, VehicleWheel3D, checkpoints, computer control, HUD, and racing modes.",

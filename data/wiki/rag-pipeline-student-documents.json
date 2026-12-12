@@ -3,6 +3,18 @@
   "slug": "rag-pipeline-student-documents",
   "title": "RAG Pipeline for Student Documents",
   "subtitle": "Retrieval-augmented generation turns messy course files into ranked evidence before an AI tutor answers.",
+  "lesson": {
+    "question": "Did the model miss the answer or never see it?",
+    "idea": "Retrieval chooses evidence. Generation uses the selected passages to answer. Inspect what actually reached the model before changing the prompt, because a relevant result can disappear during context selection.",
+    "prompt": "The correct paragraph ranks sixth and only five passages reach the model. Where is the first visible failure?",
+    "choices": [
+      "The wording of the final answer",
+      "Evidence selection"
+    ],
+    "correct": 1,
+    "reason": "The model never received that paragraph. Check how it ranks and whether the five selected passages repeat one another before increasing the context budget.",
+    "demo": true
+  },
   "domain": "AI education",
   "difficulty": "Intermediate",
   "summary": "Lykke describes document ingestion, embeddings, hybrid search, reranking, and Canvas-connected study workflows.",

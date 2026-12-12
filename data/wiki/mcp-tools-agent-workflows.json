@@ -3,6 +3,17 @@
   "slug": "mcp-tools-agent-workflows",
   "title": "MCP Tools for Agent Workflows",
   "subtitle": "MCP standardizes how AI hosts connect to servers that expose tools, resources, and prompts; the host still owns workflow policy and safety.",
+  "lesson": {
+    "question": "What does a successful tool call guarantee?",
+    "idea": "A tool can return well-formed data for the wrong series or period. The host still has to compare the result with the request. Matching the expected fields only checks the shape of the reply.",
+    "prompt": "A request asks for monthly observations and receives annual values in valid JSON. What failed?",
+    "choices": [
+      "The JSON cannot be parsed",
+      "The result does not match the requested frequency"
+    ],
+    "correct": 1,
+    "reason": "The response is readable. Checking the series, dates, units and frequency would catch the mismatch before a chart made it look plausible."
+  },
   "domain": "AI infrastructure",
   "difficulty": "Intermediate",
   "summary": "KRAIL, RAIL, and Grokipedia API all expose search, hydration, API, or knowledge functions for agent workflows.",

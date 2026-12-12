@@ -3,6 +3,17 @@
   "slug": "repo-system-of-record-research",
   "title": "Repo as System of Record for Research",
   "subtitle": "A research repository can preserve the plans, source definitions, assumptions, transformations, artifacts, and verification records needed to reconstruct a result.",
+  "lesson": {
+    "question": "Can another analyst reproduce a chart from a commit alone?",
+    "idea": "A commit pins the analysis code. A live data source can change while the code stays fixed. To explain a later disagreement, preserve the input version, settings and output alongside the code revision.",
+    "prompt": "Two runs use identical code but different downloaded values. What should you compare first?",
+    "choices": [
+      "The chart colors",
+      "The input snapshots and retrieval dates"
+    ],
+    "correct": 1,
+    "reason": "A revised observation can change the estimate without any code change. Holding the input fixed lets you isolate changes introduced by the analysis itself."
+  },
   "domain": "Research infrastructure",
   "difficulty": "Advanced",
   "summary": "RAIL makes the repository the contract for research plans, source definitions, ontology schemas, hydration pipelines, artifacts, and agent handoffs.",

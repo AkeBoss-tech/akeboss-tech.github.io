@@ -1,6 +1,6 @@
 ---
 title: "q-Binomial Theorem Presentation - Spring 2025 DRP Program"
-excerpt: "Reseaarch and presentation of the q-Binomial theorem and symmetric functions for the 2025 Rutgers Directed Reading Program."
+excerpt: "A Rutgers reading project and presentation exploring counting patterns through symmetric functions and the q-binomial theorem."
 image: "/images/portfolio/drp.png"
 collection: portfolio
 date: 2025-05-02

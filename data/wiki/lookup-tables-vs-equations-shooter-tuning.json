@@ -3,6 +3,17 @@
   "slug": "lookup-tables-vs-equations-shooter-tuning",
   "title": "Lookup Tables vs Equations for Shooter Tuning",
   "subtitle": "When robot physics is messy, a measured lookup table can beat a beautiful but incomplete equation.",
+  "lesson": {
+    "question": "What happens between two calibration points?",
+    "idea": "A lookup table records measurements at selected inputs. Interpolation estimates a value between neighboring measurements by taking the same fraction of the change in output. The estimate inherits an assumption about the curve between samples.",
+    "prompt": "A sensor reads 10 at input 2 and 18 at input 6. What does linear interpolation give at input 3?",
+    "choices": [
+      "14",
+      "12"
+    ],
+    "correct": 1,
+    "reason": "Input 3 is one quarter of the way across the interval. One quarter of the eight-unit change is two. A midpoint estimate would correspond to input 4."
+  },
   "domain": "Robotics",
   "difficulty": "Intermediate",
   "summary": "How to choose, interpolate, validate, and maintain shooter setpoints without confusing calibration with closed-loop control.",

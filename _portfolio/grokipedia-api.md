@@ -1,12 +1,15 @@
 ---
 title: "Grokipedia API"
-excerpt: "A comprehensive Python and JavaScript/TypeScript client library for accessing Grokipedia's vast knowledge base"
+excerpt: "Python and JavaScript libraries that help developers search and retrieve Grokipedia articles from their own programs."
 image: "/images/portfolio/grokipedia-api/hero.png"
 collection: portfolio
 date: 2025-05-18
 tags: [API, Web]
 rank: 2
 ---
+
+For example, a developer can search for a topic and retrieve an article from a Python script instead of copying it from a browser. The libraries handle the requests and return structured results.
+
 
 <img src='/images/portfolio/grokipedia-api/hero.png' width='100%' align='center'>
 

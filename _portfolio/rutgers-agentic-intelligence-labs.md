@@ -1,12 +1,15 @@
 ---
 title: "RAIL - Rutgers Agentic Intelligence Labs"
-excerpt: "An open-source, repo-native platform for agent-assisted economic and policy research, with ontology-backed analysis, data hydration, MCP tools, and an operator command center."
+excerpt: "A research workspace that keeps data sources, analysis, plans, and AI-assisted work together so results can be checked and continued."
 image: "/images/portfolio/rail/hero.svg"
 collection: portfolio
 tags: [AI, Infrastructure, Research, Data]
 rank: 5
 date: 2026-06-08
 ---
+
+For example, an economic chart can sit alongside its data source, analysis code, and assumptions, giving the next researcher a path to inspect and reproduce it.
+
 
 <img src='/images/portfolio/rail/hero.svg' width='100%' align='center'>
 

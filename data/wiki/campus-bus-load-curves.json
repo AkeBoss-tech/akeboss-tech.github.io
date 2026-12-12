@@ -3,6 +3,17 @@
   "slug": "campus-bus-load-curves",
   "title": "Campus Bus Load Curves by Time of Day",
   "subtitle": "Transit demand becomes legible only after irregular vehicle observations are validated, deduplicated, aligned, and aggregated with their coverage visible.",
+  "lesson": {
+    "question": "Why can the busiest bus disappear in an average?",
+    "idea": "A vehicle that reports more often contributes more rows. A mean over rows gives that vehicle more influence, even when the question gives every bus equal weight.",
+    "prompt": "One bus reports 40 three times. Another reports 80 once. What is the equal-bus mean for this snapshot?",
+    "choices": [
+      "60",
+      "50"
+    ],
+    "correct": 0,
+    "reason": "Average within each vehicle first. The two values are 40 and 80. The row mean of 50 answers a different question about the typical message."
+  },
   "domain": "Transit analytics",
   "difficulty": "Foundational",
   "summary": "The Rutgers Bus Analysis project collected PassioGO data and analyzed route load, speed, loop time, capacity, and daily operating patterns.",

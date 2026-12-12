@@ -8,7 +8,7 @@ tags:
   - robotics
 ---
 
-All of the programming related things we did in the 2024 robotics season, Crescendo.
+All of the programming-related things we did in the 2024 robotics season, Crescendo.
 
 All of this is taken from our [FRC 1257 Open Alliance build thread](https://www.chiefdelphi.com/t/frc-1257-parallel-universe-2024-build-thread-open-alliance/447080). Throughout the season, I contributed heavily there.
 
@@ -31,7 +31,7 @@ Last season, our team used [Photon Vision](https://photonvision.org/) to detect 
 
 This year we plan to use two coprocessors. One Raspberry Pi 4 from last year with one camera and a new Orange Pi 5 with two cameras. We will use two cameras for April Tag detection and one on the Orange Pi for [note detection](https://docs.photonvision.org/en/latest/docs/objectDetection/about-object-detection.html). Photon Vision makes it really easy to set up these vision measurements and use them in our code.
 
-The first thing that I worked on was incorporating vision into our project base. I started by using Photon Vision examples to create [simulation](https://docs.photonvision.org/en/latest/docs/examples/simaimandrange.html) and [real](https://docs.photonvision.org/en/latest/docs/programming/photonlib/robot-pose-estimator.html) IO classes in our [vision subsystem](https://github.com/FRC1257/2024-Robot/tree/master/src/main/java/frc/robot/subsystems/vision). Then I worked to add dual camera support. We use these values in the pose estimator built in to our drive subsystem. Here is a screenshot of what the simulated camera looks like. Below is a video showcasing vision and pose estimation working in tandem.
+The first thing that I worked on was incorporating vision into our project base. I started by using Photon Vision examples to create [simulation](https://docs.photonvision.org/en/latest/docs/examples/simaimandrange.html) and [real](https://docs.photonvision.org/en/latest/docs/programming/photonlib/robot-pose-estimator.html) IO classes in our [vision subsystem](https://github.com/FRC1257/2024-Robot/tree/master/src/main/java/frc/robot/subsystems/vision). Then I worked to add dual camera support. We use these values in the pose estimator built into our drive subsystem. Here is a screenshot of what the simulated camera looks like. Below is a video showcasing vision and pose estimation working in tandem.
 
 ![alt_text](/images/posts/frc24/black.png "image_tooltip")
 

@@ -19,9 +19,9 @@ export default function StoryPage() {
       <LlmMarkdown content={llmMarkdown} />
       <section className="max-w-4xl">
         <p className="eyebrow">Story</p>
-        <h1 className="mt-4 text-5xl text-text sm:text-7xl">A timeline of projects, ideas, and experiments.</h1>
+        <h1 className="mt-4 text-5xl text-text sm:text-7xl">Timeline</h1>
         <p className="mt-6 max-w-3xl text-lg leading-8 text-text-muted">
-          The portfolio makes more sense as a progression: code, math, research, robotics, and product work feeding each other over time.
+          How the code, math, robotics, and product work built on each other.
         </p>
       </section>
 
@@ -40,10 +40,10 @@ export default function StoryPage() {
       </section>
 
       <section className="mt-10 flex flex-wrap gap-3">
-        <Link href="/projects" className="rounded-full border border-white/12 bg-white/[0.04] px-5 py-3 text-sm text-text-muted hover:border-white/25 hover:text-text">
+        <Link href="/projects" className="rounded-full border border-text/12 bg-text/[0.04] px-5 py-3 text-sm text-text-muted hover:border-text/25 hover:text-text">
           Browse projects
         </Link>
-        <Link href="/writing" className="rounded-full border border-white/12 bg-white/[0.04] px-5 py-3 text-sm text-text-muted hover:border-white/25 hover:text-text">
+        <Link href="/writing" className="rounded-full border border-text/12 bg-text/[0.04] px-5 py-3 text-sm text-text-muted hover:border-text/25 hover:text-text">
           Read the writing
         </Link>
       </section>

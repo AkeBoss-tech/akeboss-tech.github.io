@@ -3,6 +3,17 @@
   "slug": "course-materials-queryable-knowledge-base",
   "title": "Course Materials to Queryable Knowledge Base",
   "subtitle": "A course knowledge base turns files, assignments, and notes into searchable objects with source context.",
+  "lesson": {
+    "question": "Why does a corrected assignment still produce an old answer?",
+    "idea": "An edited assignment can leave two searchable versions with nearly identical wording. Search relevance alone cannot decide which deadline is current. Keeping the source identity and revision makes that decision explicit.",
+    "prompt": "A professor changes Friday to Monday. Both passages match the query. Which record should supply the current deadline?",
+    "choices": [
+      "The latest published revision of that assignment",
+      "The passage with the highest similarity"
+    ],
+    "correct": 0,
+    "reason": "The old wording may resemble the question more closely. Resolve versions within the same course and assignment before ranking passages."
+  },
   "domain": "AI education",
   "difficulty": "Foundational",
   "summary": "Lykke ingests Canvas materials and turns them into AI-generated wikis, flashcards, quizzes, and study workflows.",

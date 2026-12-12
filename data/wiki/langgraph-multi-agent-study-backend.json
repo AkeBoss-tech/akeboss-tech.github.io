@@ -3,6 +3,18 @@
   "slug": "langgraph-multi-agent-study-backend",
   "title": "LangGraph Multi-Agent Study Backend",
   "subtitle": "A multi-agent backend is a graph of roles, tools, state, and handoffs, not just a pile of prompts.",
+  "lesson": {
+    "question": "How can a study plan lose a constraint between steps?",
+    "idea": "A workflow may retrieve the right material and still schedule too much work. Each step needs access to the time budget, the units and what earlier steps have already allocated.",
+    "prompt": "A four-hour plan already contains 150 minutes of review. How many minutes can a practice step spend?",
+    "choices": [
+      "150",
+      "90"
+    ],
+    "correct": 1,
+    "reason": "The total budget is 240 minutes. Keeping a running balance lets a final check catch two steps that independently spend the same time.",
+    "demo": true
+  },
   "domain": "AI agents",
   "difficulty": "Advanced",
   "summary": "Lykke describes chat, study, weekly-plan, and orchestrator agents for routing course tasks across tools and LMS context.",

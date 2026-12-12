@@ -3,6 +3,17 @@
   "slug": "semi-global-block-matching",
   "title": "Semi-Global Block Matching",
   "subtitle": "SGBM estimates stereo disparity by combining local matching evidence with smoothness costs accumulated along multiple image paths.",
+  "lesson": {
+    "question": "Why can a locally good stereo match be wrong?",
+    "idea": "Repeated texture gives several image shifts similar local costs. Semi-global matching aggregates evidence along multiple directions. Nearby pixels help resolve ambiguity, but strong smoothing can obscure a real depth edge.",
+    "prompt": "Two nearby pixels lie on opposite sides of an object boundary. What can excessive smoothing do?",
+    "choices": [
+      "Blur the depth jump",
+      "Guarantee a sharper boundary"
+    ],
+    "correct": 0,
+    "reason": "A large penalty for changing disparity can favor similar shifts across the edge. Compare a flat patch with an object silhouette to see the trade-off."
+  },
   "domain": "Computer vision",
   "difficulty": "Advanced",
   "summary": "The depth estimation project used OpenCV and SGBM to build stereo disparity maps from calibrated stereo images.",

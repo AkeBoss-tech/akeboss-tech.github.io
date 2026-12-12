@@ -3,6 +3,18 @@
   "slug": "conflict-free-schedule-generation",
   "title": "Conflict-Free Schedule Generation",
   "subtitle": "Course scheduling is a constraint problem disguised as a registration chore.",
+  "lesson": {
+    "question": "Can two nonoverlapping classes still conflict?",
+    "idea": "A schedule can fit on a calendar and fail on campus. When travel time is mandatory, eliminate impossible transitions before ranking the surviving schedules by gaps and preferences.",
+    "prompt": "Class ends at 11:20. The next one starts at 11:30 across a 15-minute trip. What should a planner do if arrival on time is required?",
+    "choices": [
+      "Give the pair a lower preference score",
+      "Exclude the pair"
+    ],
+    "correct": 1,
+    "reason": "The earliest arrival is 11:35. A penalty could still allow the planner to select this pair when all other schedules score poorly.",
+    "demo": true
+  },
   "domain": "Product algorithms",
   "difficulty": "Intermediate",
   "summary": "Scarlet Sync generates Rutgers schedules around desired courses, unavailable times, campus constraints, and degree requirements.",

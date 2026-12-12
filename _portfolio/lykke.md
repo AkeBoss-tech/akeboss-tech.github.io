@@ -1,6 +1,6 @@
 ---
 title: "Lykke — AI Education Platform"
-excerpt: "An AI-first education platform that ingests Canvas course content and transforms it into AI-generated wikis, an adaptive video tutor, interview prep coaching, and a persistent personal knowledge library"
+excerpt: "An AI study platform that turns course materials into explanations, course wikis, and practice tools with source context."
 image: "/images/portfolio/lykke/wiki-reading-surface.jpg"
 collection: portfolio
 date: 2026-05-06
@@ -9,65 +9,59 @@ featured: true
 rank: 2
 ---
 
-<img src='/images/portfolio/lykke/visual-lab-surface.jpg' width='100%' align='center'>
+A lecture slide, an assignment, and a set of notes can all explain the same topic in different places. **Lykke** brings course materials into a study workspace so students can ask questions, read explanations, and create practice materials with their class as the starting point.
 
-Students spend more time hunting for materials than actually studying. Notes scattered across Google Drive, assignments buried in Canvas, lecture slides downloaded and forgotten—by the time exams hit, half the battle is just finding everything. **Lykke** reimagines this entirely. It's an AI-first education platform built around a single idea: your courses should become a living, queryable knowledge base. Connect your Canvas account, and Lykke ingests your entire semester—assignments, files, grades, syllabi—then surfaces that knowledge through four distinct AI experiences: **AI-generated wikis** that explain every concept from your actual course materials, an **AI video tutor** that teaches interactively, **AI interview prep** that coaches you using real questions from your field, and a **persistent study workspace** that generates flashcards, quizzes, and infographics on demand. Currently used by **285+ students** across UC San Diego, Michigan, and UT Austin.
+I work on Lykke as a founding software engineer. My focus is the AI infrastructure that connects course content to useful study experiences.
 
----
+[Open Lykke](https://getlykke.com/)
 
-## AI-Generated Wikis
+## One study task, from material to explanation
 
-When you ask "what is a Fourier transform?" on a generic AI, you get a generic answer. In Lykke, you get an answer grounded in your professor's lecture slides, your textbook's notation, and the specific examples from your class. The Wiki system transforms course materials into a structured, auto-generated knowledge base—one article per concept, built from your actual course content. Each wiki entry is linked to its source documents, versioned as you add more materials, and browsable by topic. It's the course wiki your professor never had time to write.
+Imagine reviewing a graph theory chapter before an exam. The task is not just to find a definition; it is to understand the idea using the notation and examples from class.
 
----
+1. Course materials from Canvas or uploaded documents become part of a class knowledge base.
+2. A question or topic uses that material as context for an explanation.
+3. A course wiki organizes the explanation into sections, with source links that help the student check where the information came from.
+4. The study workspace offers ways to continue, such as questions, flashcards, or visual explanations.
 
-## AI Video Tutor
+This is an illustrative study path. The images below show separate examples of the reading and study interfaces, rather than one recorded end-to-end session.
 
-The video tutor is Lykke's interactive teaching layer. Rather than static Q&A, it delivers concept explanations as short, AI-generated video lessons—synthesized from your course materials, voiced, and structured like a real lecture segment. Students who learn better through audio-visual instruction get a tutor that adapts to their pace and their class, not a generic YouTube tutorial.
+## My contribution
 
----
+I built core AI workflows for ingesting Canvas course content and uploaded documents, answering questions with course context, and generating study materials. That includes retrieval pipelines, streamed responses, citation handling, and choices about how much source material to include in a model's context.
 
-## AI Interview Prep
+I also built a distributed course-wiki generation engine. It breaks a large generation task into background work, creates structured sections and interactive artifacts, and keeps different tenants' data separate. That infrastructure matters because a student should not have to keep a browser request open while an entire wiki is being built.
 
-Built for students entering technical fields, the interview prep module pulls from your courses, projects, and resume to generate realistic practice questions—behavioral, technical, and domain-specific. It runs mock interviews, scores responses, and flags weak points. Unlike generic prep platforms, it knows you studied machine learning under a specific curriculum and can tailor questions accordingly.
+## A design choice: keep the sources close
 
----
+A fluent explanation can still use the wrong convention or miss something important from a course. My approach is to retrieve relevant material and carry source references into the study experience, giving students a way to inspect the explanation against their materials.
 
-## The Study Workspace
+That introduces a tradeoff: a model has limited room for context, while courses can contain many long documents. Retrieval and context budgeting help select material for a question, but they can also miss a relevant passage. Citations make checking possible; they do not guarantee that every answer is correct.
 
-<img src='/images/portfolio/lykke/video-studio-assistant.jpg' width='100%' align='center'>
+## Examples from the study experience
 
-The core of Lykke is a RAG-powered chat interface that knows your course materials. Upload your textbooks, notes, and PDFs, and the AI answers questions with citations pulled directly from your documents—not the internet. The right panel tracks everything generated: flashcards, quizzes, study guides, and infographics, all organized by class.
+![Lykke course wiki with structured explanations and a reading interface](/images/portfolio/lykke/wiki-reading-surface.jpg)
 
-The system uses a **LangGraph multi-agent backend** with specialized agents for each task:
+*The wiki reading surface organizes a topic into an explanation students can return to while studying.*
 
-* **Chat Agent** — conversational Q&A with document context, web search fallback, and streaming responses
-* **Study Agent** — generates flashcards and quizzes adapted to your difficulty preferences
-* **Weekly Plan Agent** — reads your Canvas calendar and builds a personalized study schedule around upcoming exams
-* **Orchestrator Agent** — routes complex queries across research, calculator, LMS data, and stress heatmap agents
+![Lykke Visual Lab learning interface](/images/portfolio/lykke/visual-lab-surface.jpg)
 
----
+*Visual Lab offers another way to explore an idea alongside the reading experience.*
 
-## AI-Generated Infographics
+![Lykke library of generated learning artifacts](/images/portfolio/lykke/artifact-library.jpg)
 
-<img src='/images/portfolio/lykke/artifact-library.jpg' width='100%' align='center'>
+*The artifact library collects generated study materials. A graph theory chapter is one example of source material used for a visual explanation.*
 
-One of Lykke's most distinctive features: paste in a textbook chapter or lecture notes and get a publication-quality infographic in seconds. The AI reads the content, identifies key concepts and relationships, and produces a structured visual explanation with diagrams, formulas, and definitions. The example above was generated from a Graph Theory textbook—the kind of visual that would normally take an hour to make by hand.
+These examples demonstrate product surfaces. They are not evidence of improved grades, learning gains, or equal quality across every course.
 
----
+## Limits and what I learned
 
-## Community & Discovery
+The quality of a study tool depends on the material available to it. Missing files, incomplete extraction, and retrieval mistakes can leave gaps. Generated explanations still need checking, especially when notation or a professor's expectations matter.
 
-Study materials don't have to be private. The Discover feed lets students browse summaries, infographics, and flashcard sets shared by classmates in the same courses. If someone already made great flashcards for Math 478, you don't have to regenerate them. The community layer turns Lykke into a collaborative knowledge base that improves as more students use it.
+This work has made source handling a central part of how I think about educational AI. Generating more content is useful only when a student can navigate it, understand it, and check it. More autonomous study workflows are an ongoing direction, rather than a result established by the screenshots here.
 
----
+## Under the hood
 
-## Why It's Hard to Build
+The system combines a web frontend with backend services for course content, retrieval, and generation. My work includes **Python**, **vector search**, **streamed responses**, and a wiki engine using **MongoDB, SQS, Redis, and AWS ECS** for stored content, queued work, coordination, and background workers.
 
-Connecting an LLM to a student's actual course materials—not generic internet content—requires getting several hard things right simultaneously:
-
-**Semantic retrieval at scale.** Every uploaded document is chunked, embedded with `text-embedding-3-large`, and stored in **Zilliz** (cloud Milvus). When a student asks a question, the system retrieves the most relevant passages via vector similarity + keyword hybrid search, re-ranks them, and injects them as context. This means answers are grounded in the student's actual materials, not hallucinated.
-
-**Canvas integration.** Rather than asking students to manually re-upload everything, Lykke connects directly to Canvas via OAuth. A Chrome extension extracts course data and files from the LMS, posts them to the backend, and they're automatically embedded and indexed. Assignments, due dates, and grades flow in automatically—the weekly plan agent reads the Canvas calendar to build study schedules around real exam dates.
-
-**Dual-backend architecture.** The platform runs a production Java Spring Boot backend for auth and legacy notes alongside a Python FastAPI backend for all AI operations (agents, RAG, vector search, document processing). The frontend intelligently routes requests between both, giving users a seamless experience while the AI infrastructure scales independently.
+[Explore more projects](/projects) · [Get in touch](/contact)

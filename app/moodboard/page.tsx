@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { AutoVideo } from '@/components/auto-video'
 import { ResponsiveImage } from '@/components/responsive-image'
 import { buildPageMetadata } from '@/lib/seo'
 
@@ -13,15 +12,15 @@ export const metadata = buildPageMetadata({
 
 const collageTiles = [
   {
-    title: 'FRC match energy',
+    title: 'Team 1257',
     href: '/writing/robotics-development',
     span: 'md:col-span-2 md:row-span-2',
-    media: <ResponsiveImage src="/images/posts/frc24/comp/image5.jpg" alt="FRC match energy" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" sizes="(max-width: 768px) 92vw, 42rem" />,
+    media: <ResponsiveImage src="/images/posts/frc24/comp/image5.jpg" alt="Team 1257" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" sizes="(max-width: 768px) 92vw, 42rem" />,
   },
   {
     title: 'Autonomy loops',
     href: '/writing/robotics-development',
-    media: <AutoVideo src="/images/posts/frc24/comp/image6.gif" className="h-full w-full" />,
+    media: <ResponsiveImage alt="" src="/images/posts/frc24/comp/image6.gif" className="h-full w-full object-cover" />,
   },
   {
     title: 'Hi-C research',
@@ -55,9 +54,9 @@ const collageTiles = [
     media: <ResponsiveImage src="/images/portfolio/personal-assistant/hero.png" alt="AI assistant" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" sizes="(max-width: 768px) 92vw, 22rem" />,
   },
   {
-    title: 'Editorial sports rhythm',
+    title: 'Kenny Racing',
     href: '/projects/kenny-racing',
-    media: <ResponsiveImage src="/images/portfolio/racing/grand.png" alt="Editorial sports rhythm" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" sizes="(max-width: 768px) 92vw, 22rem" />,
+    media: <ResponsiveImage src="/images/portfolio/racing/grand.png" alt="Kenny Racing" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" sizes="(max-width: 768px) 92vw, 22rem" />,
   },
   {
     title: 'Newspaper grids',
@@ -66,7 +65,7 @@ const collageTiles = [
     media: <ResponsiveImage src="/images/portfolio/newspaper/science_page.png" alt="Newspaper science section grid" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" sizes="(max-width: 768px) 92vw, 42rem" />,
   },
   {
-    title: 'Campus builder vibe',
+    title: 'Lykke Visual Lab',
     href: '/projects/lykke',
     media: <ResponsiveImage src="/images/portfolio/lykke/visual-lab-surface.jpg" alt="Lykke Visual Lab interactive surface" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" sizes="(max-width: 768px) 92vw, 22rem" />,
   },
@@ -81,15 +80,15 @@ const collageTiles = [
     media: <ResponsiveImage src="/images/portfolio/clean-your-data/graph.png" alt="Data stories" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" sizes="(max-width: 768px) 92vw, 22rem" />,
   },
   {
-    title: 'Founder mode',
+    title: 'Grokipedia API',
     href: '/projects/grokipedia-api',
     span: 'md:col-span-2',
-    media: <ResponsiveImage src="/images/portfolio/grokipedia-api/hero.png" alt="Founder mode" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" sizes="(max-width: 768px) 92vw, 42rem" />,
+    media: <ResponsiveImage src="/images/portfolio/grokipedia-api/hero.png" alt="Grokipedia API" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" sizes="(max-width: 768px) 92vw, 42rem" />,
   },
   {
     title: 'Robot sprint',
     href: '/writing/robotics-development',
-    media: <AutoVideo src="/images/posts/frc24/comp/image7.gif" className="h-full w-full" />,
+    media: <ResponsiveImage alt="" src="/images/posts/frc24/comp/image7.gif" className="h-full w-full object-cover" />,
   },
   {
     title: 'Akash intro',
@@ -110,7 +109,7 @@ const collageTiles = [
   {
     title: 'Robot close-up',
     href: '/writing/robotics-journal',
-    media: <AutoVideo src="/images/posts/robotics/image10.gif" className="h-full w-full" />,
+    media: <ResponsiveImage alt="" src="/images/posts/robotics/image10.gif" className="h-full w-full object-cover" />,
   },
   {
     title: 'Palantir-at-home systems',
@@ -140,14 +139,14 @@ const webRefs = [
 
 export default function MoodboardPage() {
   return (
-    <div className="mx-auto max-w-[96rem] px-4 sm:px-6 lg:px-10">
+    <div className="container-wide">
       <section className="py-8 sm:py-10 lg:py-14">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-text-muted">Moodboard</p>
-            <h1 className="mt-3 font-display text-5xl tracking-[-0.07em] sm:text-6xl lg:text-7xl">Dense references. Less explaining.</h1>
+            <h1 className="mt-3 font-display text-5xl tracking-[-0.07em] sm:text-6xl lg:text-7xl">Visual notebook</h1>
             <p className="mt-4 max-w-xl text-base leading-7 text-text-muted sm:text-lg">
-              A collage of images, interfaces, articles, and atmosphere — more like a feed wall than a slide deck.
+              Open a photo, diagram, or clip to see the project behind it.
             </p>
           </div>
           <Link href="/projects" className="glass w-fit rounded-full px-5 py-3 text-sm font-medium">
@@ -177,6 +176,7 @@ export default function MoodboardPage() {
                     <div className="moodboard-hover absolute inset-0" />
                   </Link>
                 )}
+                <span className="tile-caption">{tile.title} ↗</span>
               </article>
             )
           })}
