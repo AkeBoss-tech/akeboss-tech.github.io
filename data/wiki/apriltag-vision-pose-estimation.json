@@ -3,6 +3,17 @@
   "slug": "apriltag-vision-pose-estimation",
   "title": "AprilTag Vision for Robot Pose Estimation",
   "subtitle": "Use known field landmarks to produce time-stamped, uncertainty-aware pose measurements that complement wheel odometry and a gyro.",
+  "lesson": {
+    "question": "When can an accurate camera make localization worse?",
+    "idea": "A camera estimates where the robot was when it captured the frame. Odometry tracks motion between frames. Comparing a delayed image with the current pose can turn real movement into an apparent position error.",
+    "prompt": "A robot travels straight at 2 m/s. Its image arrives 150 ms late. How far has it moved since capture?",
+    "choices": [
+      "3 cm",
+      "30 cm"
+    ],
+    "correct": 1,
+    "reason": "Multiply 2 m/s by 0.15 s. Compare vision with the estimate at capture time, then carry the correction forward through the recorded motion."
+  },
   "domain": "Robotics",
   "difficulty": "Advanced",
   "summary": "Wheel and gyro odometry updates quickly but accumulates error. AprilTag observations provide an absolute field reference; reliable localization requires correct calibration and transforms, pose-quality checks, measurement timestamps, and deliberate fusion rather than blind averaging.",

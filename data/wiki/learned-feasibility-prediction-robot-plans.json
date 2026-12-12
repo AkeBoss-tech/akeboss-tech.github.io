@@ -3,6 +3,17 @@
   "slug": "learned-feasibility-prediction-robot-plans",
   "title": "Learned Feasibility Prediction for Robot Plans",
   "subtitle": "A feasibility predictor estimates which symbolic actions are likely to survive expensive motion checks.",
+  "lesson": {
+    "question": "What is the cost of discarding an unlikely plan?",
+    "idea": "A feasibility score orders candidates before expensive motion checks. Sorting changes which candidate gets checked first. A hard cutoff also changes which candidates can ever succeed.",
+    "prompt": "Only candidate C is feasible. Its score is 0.08. What happens with a hard cutoff of 0.10?",
+    "choices": [
+      "The planner eventually checks C",
+      "The planner loses its only solution"
+    ],
+    "correct": 1,
+    "reason": "Ranking alone leaves C available if time permits. A cutoff removes it. Track solutions lost alongside the number of checks saved."
+  },
   "domain": "Robotics planning",
   "difficulty": "Advanced",
   "summary": "The first TAMP research goal is to train feasibility guidance from successful and failed traces while keeping motion checking as the verifier.",

@@ -1,20 +1,15 @@
 'use client'
 
+import { SiteIcon } from '@/components/site-icon'
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 
 import type { WikiPage } from '@/lib/wiki'
 
-type WikiSearchItem = Pick<WikiPage, 'slug' | 'title' | 'subtitle' | 'domain' | 'difficulty' | 'tags'>
+type WikiSearchItem = Pick<WikiPage, 'slug' | 'title' | 'subtitle' | 'domain' | 'tags'> & { kind?: string, difficulty?: WikiPage["difficulty"] }
 
-// Stable per-domain hue so each domain gets its own accent color.
-function domainHue(domain: string) {
-  let hash = 0
-  for (const char of domain) hash = (hash * 31 + char.charCodeAt(0)) % 360
-  return hash
-}
-
-export function WikiSearch({ pages }: { pages: WikiSearchItem[] }) {
+export function WikiSearch({ pages, coursesOnly = false }: { pages: WikiSearchItem[], coursesOnly?: boolean }) {
+  const [kind, setKind] = useState('All')
   const [query, setQuery] = useState('')
   const [domain, setDomain] = useState('All')
   const domains = useMemo(() => ['All', ...Array.from(new Set(pages.map((page) => page.domain)))], [pages])
@@ -23,51 +18,47 @@ export function WikiSearch({ pages }: { pages: WikiSearchItem[] }) {
     const normalizedQuery = query.trim().toLowerCase()
     return pages.filter((page) => {
       const matchesDomain = domain === 'All' || page.domain === domain
+      if (kind !== 'All' && (page.kind ?? 'Project') !== kind) return false
       if (!matchesDomain) return false
       if (!normalizedQuery) return true
-      const haystack = `${page.title} ${page.subtitle} ${page.domain} ${page.difficulty} ${page.tags.join(' ')}`.toLowerCase()
-      return haystack.includes(normalizedQuery)
+      const haystack = `${page.title} ${page.subtitle} ${page.domain} ${page.difficulty ?? ""} ${page.tags.join(' ')}`.toLowerCase()
+      return normalizedQuery.split(/\s+/).every(term => haystack.includes(term))
     })
-  }, [domain, pages, query])
+  }, [kind, domain, pages, query])
 
   return (
     <section className="wiki-search-panel" aria-label="Search wiki explainers">
+      <div className="course-filters" role="group" aria-label="Filter by collection">
+        {['All', ...new Set(pages.map(page => page.kind ?? 'Project'))].map(item => (
+          <button key={item} aria-pressed={kind === item} onClick={() => setKind(item)}>
+            {item === 'Project' ? 'Projects' : item === 'Course' ? 'Courses' : item}
+          </button>
+        ))}
+      </div>
       <label className="wiki-search-box">
+        <SiteIcon name="search" size={20} />
         <span className="sr-only">Search explainers</span>
         <input
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search: RAG, swerve, q-binomial, transit…"
+          placeholder="Search by topic or course code…"
         />
       </label>
-      <div className="wiki-domain-chips" role="group" aria-label="Filter by domain">
-        {domains.map((item) => (
-          <button
-            key={item}
-            type="button"
-            aria-pressed={domain === item}
-            className={domain === item ? 'active' : undefined}
-            onClick={() => setDomain(item)}
-          >
-            {item}
-          </button>
-        ))}
-      </div>
-      <p className="wiki-search-count">{filteredPages.length} of {pages.length}</p>
-      <div className="wiki-card-grid">
-        {filteredPages.map((page) => (
-          <Link
-            key={page.slug}
-            href={`/wiki/${page.slug}`}
-            className="wiki-card reveal"
-            data-spotlight
-            style={{ '--wiki-hue': domainHue(page.domain) } as React.CSSProperties}
-          >
-            <span>{page.domain}</span>
-            <h2>{page.title}</h2>
-            <p>{page.subtitle}</p>
-            <em>{page.difficulty}</em>
+      <label className="domain-select">
+        <span className="sr-only">Filter by topic</span>
+        <select value={domain} onChange={event => setDomain(event.target.value)}>
+          {domains.map(item => <option key={item} value={item}>{item === 'All' ? 'All topics' : item}</option>)}
+        </select>
+      </label>
+      <p className="wiki-search-count" aria-live="polite">{filteredPages.length} of {pages.length} {coursesOnly ? "primers" : "explainers"}</p>
+      {filteredPages.length === 0 && <button className="clear-search" onClick={() => {setKind('All'); setDomain('All'); setQuery('')}}>Clear search and filters</button>}
+      <div className="lesson-index">
+        {filteredPages.map(page => (
+          <Link key={page.slug} href={`/wiki/${page.slug}`}>
+            <span>{page.domain}{page.kind && (!coursesOnly || page.kind !== 'Course') && <small>{page.kind}</small>}</span>
+            <div><h2>{page.subtitle}</h2><p>{page.title}</p></div>
+            <span aria-hidden="true"><SiteIcon name="diagonal" /></span>
           </Link>
         ))}
       </div>

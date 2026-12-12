@@ -1,5 +1,6 @@
 'use client'
 
+import { SiteIcon } from '@/components/site-icon'
 import type { CSSProperties, ReactNode } from 'react'
 import { useCallback, useMemo, useState, ViewTransition } from 'react'
 import Link from 'next/link'
@@ -8,7 +9,6 @@ import posthog from 'posthog-js'
 import { ResponsiveImage } from '@/components/responsive-image'
 import { projectHue } from '@/lib/project-hue'
 import type { Project } from '@/lib/content'
-import { formatDate } from '@/lib/format'
 
 const semanticAliases: Record<string, string[]> = {
   ai: ['llm', 'llms', 'language model', 'language models', 'rag', 'retrieval', 'agent', 'agents', 'transformer'],
@@ -188,41 +188,11 @@ function shortenText(value: string, maxLength = 190) {
   return `${normalized.slice(0, maxLength).trimEnd()}...`
 }
 
-function getSentence(value: string, fallback: string, maxLength = 180) {
-  const normalized = normalizeWhitespace(value)
-  if (!normalized) return fallback
-  const match = normalized.match(/.+?[.!?](?=\s|$)/)
-  const sentence = match?.[0] ?? normalized
-  return shortenText(sentence, maxLength)
-}
-
-function dedupeText(values: string[]) {
-  const seen = new Set<string>()
-  const unique: string[] = []
-
-  for (const value of values) {
-    const normalized = normalizeSearchText(value)
-    if (!normalized || seen.has(normalized)) continue
-    seen.add(normalized)
-    unique.push(value)
-  }
-
-  return unique
-}
-
 function getProjectYear(project: Project) {
   const parsed = Date.parse(project.date)
   if (!Number.isNaN(parsed)) return new Date(parsed).getFullYear()
   const match = project.date.match(/\b(20\d{2})\b/)
   return match ? Number(match[1]) : null
-}
-
-function getFeatureHighlights(project: Project) {
-  return dedupeText([
-    getSentence(project.lead, project.excerpt, 160),
-    ...project.sections.slice(0, 3).map((section) => getSentence(section.summary, project.excerpt, 160)),
-    getSentence(project.excerpt, project.excerpt, 160),
-  ]).slice(0, 3)
 }
 
 function matchesProject(project: Project, query: string, activeTag: string, activeView: CuratedViewKey) {
@@ -261,70 +231,6 @@ function ProjectSection({
   )
 }
 
-function getFeaturedDateLabel(project: Project) {
-  if (project.slug === 'scarlet-sync') return 'JAN 2025 - PRESENT'
-  return formatDate(project.date)
-}
-
-function FeaturedCaseStudy({ project, index }: { project: Project; index: number }) {
-  const highlights = getFeatureHighlights(project).slice(0, 2)
-  const coverImage = project.image || project.mediaImages[0] || '/images/portfolio/home.png'
-  const collageImages = project.mediaImages.filter((image) => image !== coverImage)
-
-  return (
-    <article className="featured-case-study reveal" data-spotlight style={{ '--pj-hue': projectHue(project.slug) } as CSSProperties}>
-      <Link href={`/projects/${project.slug}`} className="featured-case-study-media" aria-label={`Read ${project.title} case study`}>
-        <div className="featured-case-study-media-top">
-          <ViewTransition name={`project-cover-${project.slug}`}>
-            <ResponsiveImage src={coverImage} alt={project.title} sizes="(max-width: 1024px) 92vw, 38rem" loading={index < 2 ? 'eager' : 'lazy'} />
-          </ViewTransition>
-        </div>
-        {collageImages.length > 0 ? (
-          <div className="featured-case-study-collage">
-            {collageImages.slice(0, 3).map((image, imageIndex) => (
-              <div
-                key={image}
-                className={`featured-case-study-collage-item featured-case-study-collage-item-${imageIndex + 1}`}
-              >
-                <ResponsiveImage src={image} alt={`${project.title} detail ${imageIndex + 1}`} sizes="(max-width: 1024px) 30vw, 12rem" />
-              </div>
-            ))}
-          </div>
-        ) : null}
-      </Link>
-
-      <div className="featured-case-study-copy">
-        <div className="featured-case-study-meta">
-          <div className="featured-case-study-meta-left">
-            <span>{String(index + 1).padStart(2, '0')}</span>
-            <div className="featured-case-study-meta-tags">
-              {project.tags.map((tag) => (
-                <span key={tag} className="project-feed-tag">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-          <time dateTime={project.date}>{getFeaturedDateLabel(project)}</time>
-        </div>
-
-        <h2>{project.title}</h2>
-        <p className="featured-case-study-excerpt">{project.excerpt}</p>
-
-        <ul className="featured-case-study-points">
-          {highlights.map((highlight) => (
-            <li key={highlight}>{highlight}</li>
-          ))}
-        </ul>
-
-        <Link href={`/projects/${project.slug}`} className="project-feed-link">
-          Read the case study →
-        </Link>
-      </div>
-    </article>
-  )
-}
-
 function ProjectTileCard({ project, compact = false }: { project: Project; compact?: boolean }) {
   const year = getProjectYear(project)
 
@@ -335,21 +241,19 @@ function ProjectTileCard({ project, compact = false }: { project: Project; compa
       data-spotlight
       style={{ '--pj-hue': projectHue(project.slug) } as CSSProperties}
     >
-      <span className="pj-tile-media">
-        {project.links.some((link) => !/github\.com/i.test(link.url)) ? <span className="pj-live">Live</span> : null}
-        <ViewTransition name={`project-cover-${project.slug}`}>
-          <ResponsiveImage
-            src={project.image || '/images/portfolio/home.png'}
-            alt=""
-            sizes={compact ? '(max-width: 768px) 92vw, 18rem' : '(max-width: 1024px) 92vw, 26rem'}
-          />
-        </ViewTransition>
-      </span>
+      {project.image && !compact ? (
+        <span className="pj-tile-media">
+          <ViewTransition name={`project-cover-${project.slug}`}>
+            <ResponsiveImage src={project.image} alt="" sizes="180px" />
+          </ViewTransition>
+        </span>
+      ) : null}
       <span className="pj-tile-body">
         <span className="pj-tile-tags">{[year, ...project.tags.slice(0, 2)].filter(Boolean).join(' · ')}</span>
         <span className="pj-tile-title">{project.title}</span>
         <span className="pj-tile-excerpt">{compact ? shortenText(project.excerpt, 110) : project.excerpt}</span>
       </span>
+      <SiteIcon name="diagonal" size={21} />
     </Link>
   )
 }
@@ -453,6 +357,7 @@ export function ProjectFeedSearch({
     <>
       <section className="project-search-shell">
         <label className="project-search-box">
+          <SiteIcon name="search" size={20} />
           <span className="sr-only">Search projects or labels</span>
           <input
             type="search"
@@ -467,6 +372,7 @@ export function ProjectFeedSearch({
           {curatedViews.map((view) => (
             <button
               key={view.key}
+              aria-pressed={activeView === view.key}
               type="button"
               className={`project-view-pill ${activeView === view.key ? 'project-view-pill-active' : ''}`}
               onClick={() => {
@@ -486,8 +392,8 @@ export function ProjectFeedSearch({
             title="Featured"
           >
             <div className="featured-case-study-list">
-              {visibleFeatured.map((project, index) => (
-                <FeaturedCaseStudy key={project.slug} project={project} index={index} />
+              {visibleFeatured.map((project) => (
+                <ProjectTileCard key={project.slug} project={project} />
               ))}
             </div>
           </ProjectSection>

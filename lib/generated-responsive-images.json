@@ -101,16 +101,6 @@
       "placeholder": "data:image/webp;base64,UklGRqgBAABXRUJQVlA4WAoAAAAQAAAADwAADwAAQUxQSPwAAAABgGPb2rHnPt/7G7FtO6lY2bZtJ0NIqgzAto3KttVqHL/nEBFq27ZhXNaSnAGGlu+dxRSkHX22gIEg30WSYrLk2l6yLQcRHKch9Lt9AmHaUQOLJQanuVlXsCULEEeYiQq5H5+4DY6eURsOvf8HL5tFRZsvB389Dkh8qsgfnbQrLbGbHM2vfE04tQK+GssVivLGL8Dy9MQM+KyrUigq679gGb2f+lSYNT5hU1NtOzGZsq6ogEvf38Hzck72yvPBT/+wkVZQ2OPk1GNowgyIGLoVcfCdmvICb8kcHEOtIhJ4egSn8ye9Db71RWXluZVoWw8Ehs634ywg6/ilAwxWUDgghgAAAPACAJ0BKhAAEAAFQHwlsAJ0fwTBXvJJENEHQV985PkAAP6tfTlhmo6nufuX5nUdcapMzknJV5vRvnmMBjKKJmhtKPq91vVR68U+tmXzKhLWHzVeYET/be4tsOwfMdI78iL303WWgKuTidi9Y0uu7XwDJqkkVUdpKGbbR6bIKbjcSjPrgAAA"
     },
     {
-      "src": "/icons/apple-icon.png",
-      "widths": [
-        160,
-        192
-      ],
-      "width": 192,
-      "height": 192,
-      "placeholder": "data:image/webp;base64,UklGRqIBAABXRUJQVlA4WAoAAAAQAAAADwAADwAAQUxQSPYAAAABgGTbtmlnn3u/f2zbVokl27btpAu/lAbYtm3brqodTh8iYiDAUfWyMBqFmO3HKnAQlBcR8dmbdWIqnVcGEcwHIHY5vQZhwOyX3hiHxdCgNfiYLogRBgK8Lrq7zzwDB8AYzBQfm7ezGemzt5sfClOEX+eldvSaZGWZ9Ham5t+F7RoAz2W5n5+55c+A/t6uDvBUUvD5mV/yDP2A5ejr9ITuHqOiQuOensjpz1xYNb1v3ownJU3cbLw2t2swQn+Az1Vv75V32ACIOBo/Q+Dc3+cAwZgOGEfRpz9wdQX270llRmh4mJ9/aCiZVwGBo/5uJwFI2LmtAwdWUDgghgAAANACAJ0BKhAAEAAFQHwlsAJ0fwTBXvHpXge1pjIXnAAA/omhrdR31OsJWfmRMC/OZBQEJwRvug1UbLNZaLwmr+jP05dRb9bqIB9SG9zcE+qQ3G66/te3WrjH5r/DieIkITOllRCoBJ+2jR1lQsiKskmCCvYtQqO0lC9CCANNqn127t2BuDAA"
-    },
-    {
       "src": "/icons/favicon-16x16.png",
       "widths": [
         16
@@ -153,6 +143,19 @@
       "width": 4032,
       "height": 3024,
       "placeholder": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoMABAABUB8JZQC7ADyhUP3ukgA/tzfU/7gnz1opORJh8O2ZCW7iD9VcaF6oGFF32THM3cNkgs6cotxc8kWuZBZJiFFSM3AAAA="
+    },
+    {
+      "src": "/images/homepage/2026-05-10/img_2461.png",
+      "widths": [
+        160,
+        320,
+        640,
+        960,
+        1280
+      ],
+      "width": 4032,
+      "height": 3024,
+      "placeholder": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoMABAABUB8JagCw7EfA0N4aeoAAN5KW13G/lIyf2QzqxXMTGV7F5LUR+3z6sKbdrHWn8u4ueJZ81BRBRIURpKwArX8AAAA"
     },
     {
       "src": "/images/homepage/2026-05-10/img_2465.png",
@@ -207,6 +210,19 @@
       "placeholder": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADwAQCdASoQAAwABUB8JZgCdAEOzEGLzQAA3jhi8mP2/qAoP64j3ZxoOMLRfQUlOGKcTltHkAAAAA=="
     },
     {
+      "src": "/images/homepage/2026-05-10/img_7175.png",
+      "widths": [
+        160,
+        320,
+        640,
+        960,
+        1280
+      ],
+      "width": 4283,
+      "height": 5711,
+      "placeholder": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAgCdASoMABAABUB8JbACdACqquXsskwAAPKZ0kg8jjjDAk1svDvu5WM8iQSfn8YRnd1wkVJRtXwwAfOtR2L5xBol6m7a6zIL8ZNEJAA="
+    },
+    {
       "src": "/images/homepage/2026-05-10/img_7197.png",
       "widths": [
         160,
@@ -218,6 +234,19 @@
       "width": 4032,
       "height": 3024,
       "placeholder": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoMABAABUB8JbACdADb2jRBgAD8f7vxO9xUuQkuLBfNKLc+jRAmgDlqNR93sbx/7L6YAAAA"
+    },
+    {
+      "src": "/images/homepage/2026-05-10/img_7203.png",
+      "widths": [
+        160,
+        320,
+        640,
+        960,
+        1280
+      ],
+      "width": 5712,
+      "height": 4284,
+      "placeholder": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoMABAABUB8JQBYdhtzCu7JVgD+njkwE0RiMkdnhT5qsxxA3hUO0ocXQfWBAB2cgAA="
     },
     {
       "src": "/images/homepage/2026-05-24/1073.png",
@@ -758,6 +787,110 @@
       "placeholder": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADwAQCdASoQAAsABUB8JYgAAueJUCbZv4AA/sYGxZsTY2T6bkPu1yJc8gBnSY8jOS9m0e9/Jk9LMolAAAA="
     },
     {
+      "src": "/images/portfolio/field-microscopy-studio/01-explore-channels.webp",
+      "widths": [
+        160,
+        320,
+        640,
+        960,
+        1280
+      ],
+      "width": 1920,
+      "height": 1080,
+      "placeholder": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoQAAkABUB8JYgAAsZMgBr5UAD+7xAH/L4CglPq2MmI+bZp3SxlVR2/tjY7AAAA"
+    },
+    {
+      "src": "/images/portfolio/field-microscopy-studio/02-volume-exploration.webp",
+      "widths": [
+        160,
+        320,
+        640,
+        960,
+        1280
+      ],
+      "width": 1920,
+      "height": 1080,
+      "placeholder": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAACwAQCdASoQAAkABUB8JZwAAvh2l8zAAP7u/zYV1PfhAAAA"
+    },
+    {
+      "src": "/images/portfolio/field-microscopy-studio/03-processing-recipe.webp",
+      "widths": [
+        160,
+        320,
+        640,
+        960,
+        1280
+      ],
+      "width": 1920,
+      "height": 1080,
+      "placeholder": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAADQAQCdASoQAAkABUB8JZwC7AEPCq9EAAD+6/MKStVLLp91FAA="
+    },
+    {
+      "src": "/images/portfolio/field-microscopy-studio/04-linked-volume-review.webp",
+      "widths": [
+        160,
+        320,
+        640,
+        960,
+        1280
+      ],
+      "width": 1920,
+      "height": 1080,
+      "placeholder": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAAAwAQCdASoQAAkABUB8JZwAA3AA/u/iZjjYFxWKqIsxRpCAAAA="
+    },
+    {
+      "src": "/images/portfolio/field-microscopy-studio/05-candidate-measurements.webp",
+      "widths": [
+        160,
+        320,
+        640,
+        960,
+        1280
+      ],
+      "width": 1920,
+      "height": 1080,
+      "placeholder": "data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAAAwAQCdASoQAAkABUB8JZwAA3AA/u+gX5yNOeEAAAA="
+    },
+    {
+      "src": "/images/portfolio/field-microscopy-studio/06-manual-annotation.webp",
+      "widths": [
+        160,
+        320,
+        640,
+        960,
+        1280
+      ],
+      "width": 1920,
+      "height": 1080,
+      "placeholder": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAADQAQCdASoQAAkABUB8JYwAAvmFchKbwAD+8NOEVGGbEyhwkCIzY/SiVAA="
+    },
+    {
+      "src": "/images/portfolio/field-microscopy-studio/07-neurite-volume.webp",
+      "widths": [
+        160,
+        320,
+        640,
+        960,
+        1280
+      ],
+      "width": 1920,
+      "height": 1080,
+      "placeholder": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAACwAQCdASoQAAkABUB8JZwAAveCqSoAAP7vHA/6jreTCAAA"
+    },
+    {
+      "src": "/images/portfolio/field-microscopy-studio/cover.jpg",
+      "widths": [
+        160,
+        320,
+        640,
+        960,
+        1280
+      ],
+      "width": 1920,
+      "height": 1080,
+      "placeholder": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAAAwAQCdASoQAAkABUB8JYgAA3AA/u+CICflDmHrYrVKz6t5opJyMn8NMgKYNllRe8gdYwAA"
+    },
+    {
       "src": "/images/portfolio/flamingo/image.png",
       "widths": [
         160,
@@ -769,6 +902,69 @@
       "width": 2546,
       "height": 1434,
       "placeholder": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoQAAkABUB8JQBdg7QAPTRAAAD+66CeE+T6Td7uCtzQHJA85wTJzfbIgsDn6WAA"
+    },
+    {
+      "src": "/images/portfolio/floating-keys/02-chat-home.jpg",
+      "widths": [
+        160,
+        320,
+        640,
+        644
+      ],
+      "width": 644,
+      "height": 1400,
+      "placeholder": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAADQAQCdASoHABAABUB8JaQAAxZiVSK5AAD+642u3jWhDPz4PtxAAA=="
+    },
+    {
+      "src": "/images/portfolio/floating-keys/07-security-center.jpg",
+      "widths": [
+        160,
+        320,
+        640,
+        644
+      ],
+      "width": 644,
+      "height": 1400,
+      "placeholder": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAQCdASoHABAABUB8JZwAAp1YJbNgAP7n+Rx9WvjJ3ocuZJEBoAAA"
+    },
+    {
+      "src": "/images/portfolio/floating-keys/chat.png",
+      "widths": [
+        160,
+        320,
+        640,
+        960,
+        1280
+      ],
+      "width": 1440,
+      "height": 900,
+      "placeholder": "data:image/webp;base64,UklGRiwAAABXRUJQVlA4ICAAAABwAQCdASoQAAoABUB8JaWVuAGIAAD+76MdGdKRhMAAAA=="
+    },
+    {
+      "src": "/images/portfolio/floating-keys/coding-agents.png",
+      "widths": [
+        160,
+        320,
+        640,
+        960,
+        1280
+      ],
+      "width": 1440,
+      "height": 900,
+      "placeholder": "data:image/webp;base64,UklGRigAAABXRUJQVlA4IBwAAAAwAQCdASoQAAoABUB8JaQAA3AA/u/lky6rkAAA"
+    },
+    {
+      "src": "/images/portfolio/floating-keys/review.png",
+      "widths": [
+        160,
+        320,
+        640,
+        960,
+        1280
+      ],
+      "width": 1440,
+      "height": 900,
+      "placeholder": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAAAwAQCdASoQAAoABUB8JZwAA3AA/u9fECdO+JPsTdnCBnAAAAA="
     },
     {
       "src": "/images/portfolio/grokipedia-api/hero.png",
@@ -988,6 +1184,54 @@
       "placeholder": "data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAABwAQCdASoFABAABUB8JZQCsAFAAAD+7tVNih0IAAA="
     },
     {
+      "src": "/images/portfolio/kenny-racing-remaster/race-start.jpg",
+      "widths": [
+        160,
+        320,
+        640,
+        800
+      ],
+      "width": 800,
+      "height": 450,
+      "placeholder": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoQAAkABUB8JagCdAD0amxgAMrnrY7FpWYvkkU8gedMKMYSfALFO2QOSPAuOsc9QLrwciAbr3sMAAAA"
+    },
+    {
+      "src": "/images/portfolio/kenny-racing-remaster/showroom.jpg",
+      "widths": [
+        160,
+        320,
+        640,
+        800
+      ],
+      "width": 800,
+      "height": 450,
+      "placeholder": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADwAQCdASoQAAkABUB8JQBdgBuUww2iW5AA6OX6vLxCqrk+cfM0FuYstpZv3Cpu0O/CFUgRIAA="
+    },
+    {
+      "src": "/images/portfolio/kenny-racing-remaster/title.jpg",
+      "widths": [
+        160,
+        320,
+        640,
+        800
+      ],
+      "width": 800,
+      "height": 450,
+      "placeholder": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABwAQCdASoQAAkABUB8JQAAQMKxAADqaLLZWNobtHVhkuEAAAA="
+    },
+    {
+      "src": "/images/portfolio/kenny-racing-remaster/tracks.jpg",
+      "widths": [
+        160,
+        320,
+        640,
+        800
+      ],
+      "width": 800,
+      "height": 450,
+      "placeholder": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQAAkABUB8JbAC7AD2AuG0IgAA/jN7RN90ix/I8Ap8cvmvvoi8BYFWgvUcmrneaj2068YAWxXPYUDTMANvHleAAAA="
+    },
+    {
       "src": "/images/portfolio/llm-research/image.png",
       "widths": [
         160,
@@ -1182,6 +1426,54 @@
       "placeholder": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAQCdASoQAAoABUB8JaQAAudFwYgAAP7nrseSxjDjtx/IELKwAAAA"
     },
     {
+      "src": "/images/portfolio/polymates/event.jpg",
+      "widths": [
+        160,
+        320,
+        640,
+        800
+      ],
+      "width": 800,
+      "height": 499,
+      "placeholder": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABQAQCdASoQAAoABUB8JZwABAAAAP7v4oHXAn/Q7JM1rRfAAAA="
+    },
+    {
+      "src": "/images/portfolio/polymates/home.jpg",
+      "widths": [
+        160,
+        320,
+        640,
+        800
+      ],
+      "width": 800,
+      "height": 499,
+      "placeholder": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAQCdASoQAAoABUB8JZQAAud/CtyAAP7pPnRNMwlkrwKJxjCsAAAA"
+    },
+    {
+      "src": "/images/portfolio/polymates/markets.jpg",
+      "widths": [
+        160,
+        320,
+        640,
+        800
+      ],
+      "width": 800,
+      "height": 499,
+      "placeholder": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAABQAQCdASoQAAoABUB8JZwABAAAAP7vV3K4/MILCFIdq6VtvUcAAA=="
+    },
+    {
+      "src": "/images/portfolio/polymates/quant-lab.jpg",
+      "widths": [
+        160,
+        320,
+        640,
+        800
+      ],
+      "width": 800,
+      "height": 499,
+      "placeholder": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAABQAQCdASoQAAoABUB8JZQABAAAAP7v6iY73452mzjLJooLAxPCAAAA"
+    },
+    {
       "src": "/images/portfolio/puerto-rico/image.png",
       "widths": [
         160,
@@ -1270,6 +1562,19 @@
       "placeholder": "data:image/webp;base64,UklGRigAAABXRUJQVlA4IBwAAABQAQCdASoQAA0ABUB8JZQABAAAAP7u09FB/wgA"
     },
     {
+      "src": "/images/portfolio/robot-harness-lab/isaac-sim-measurements.png",
+      "widths": [
+        160,
+        320,
+        640,
+        960,
+        1280
+      ],
+      "width": 2087,
+      "height": 1431,
+      "placeholder": "data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAABwAQCdASoQAAsABUB8JaWR5AGIAAD+8EnncckJAAA="
+    },
+    {
       "src": "/images/portfolio/scarlet-sync/course-catalog.png",
       "widths": [
         160,
@@ -1280,46 +1585,7 @@
       ],
       "width": 2160,
       "height": 1440,
-      "placeholder": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAAAwAQCdASoQAAsABUB8JaQAA3AA/vAOxKyBuJICljRqHpooAAA="
-    },
-    {
-      "src": "/images/portfolio/scarlet-sync/course-sniper.png",
-      "widths": [
-        160,
-        320,
-        640,
-        960,
-        1280
-      ],
-      "width": 1440,
-      "height": 900,
-      "placeholder": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAACwAQCdASoQAAoABUB8JZQAAud7at6AAP7tTNCOXSn5AA0JvNUkuUBoAAA="
-    },
-    {
-      "src": "/images/portfolio/scarlet-sync/degree-planner.png",
-      "widths": [
-        160,
-        320,
-        640,
-        960,
-        1280
-      ],
-      "width": 1440,
-      "height": 900,
-      "placeholder": "data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAABQAQCdASoQAAoABUB8JZwABAAAAP7wLZ1A9fDgAAA="
-    },
-    {
-      "src": "/images/portfolio/scarlet-sync/explore.png",
-      "widths": [
-        160,
-        320,
-        640,
-        960,
-        1280
-      ],
-      "width": 1440,
-      "height": 900,
-      "placeholder": "data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAAAwAQCdASoQAAoABUB8JaQAA3AA/vBHHogBxLuoAAA="
+      "placeholder": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAAAwAQCdASoQAAsABUB8JaQAA3AA/vAOxKyBsZJzGyZShdAA"
     },
     {
       "src": "/images/portfolio/scarlet-sync/generated-schedule.jpg",
@@ -1345,33 +1611,7 @@
       ],
       "width": 1440,
       "height": 960,
-      "placeholder": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADQAQCdASoQAAsABUB8JZwAAua0z+UVAAD+7T7UOg9ewk/CTjoB9nu5UfQ0ElwNkAA="
-    },
-    {
-      "src": "/images/portfolio/scarlet-sync/professor-reviews.png",
-      "widths": [
-        160,
-        320,
-        640,
-        960,
-        1280
-      ],
-      "width": 1440,
-      "height": 900,
-      "placeholder": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAAAwAQCdASoQAAoABUB8JaQAA3AA/vBHdGNl7kcun3N/xQAA"
-    },
-    {
-      "src": "/images/portfolio/scarlet-sync/ranked-schedules.jpg",
-      "widths": [
-        160,
-        320,
-        640,
-        960,
-        1280
-      ],
-      "width": 1658,
-      "height": 788,
-      "placeholder": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAABwAQCdASoQAAgABUB8JZQAAocY8AD+53DFv1UUdRfAvjKmuErobW1DgAA="
+      "placeholder": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACQAQCdASoQAAsABUB8JZwAAuZUJvAA/u0+1EVICx7gWYZ+aF0LteqMBoJLgbIAAAA="
     },
     {
       "src": "/images/portfolio/scarlet-sync/schedule-preview.png",
@@ -1384,7 +1624,7 @@
       ],
       "width": 1092,
       "height": 842,
-      "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoQAAwABUB8JZACdADp9Pv1RF8AAP7tjfIqrbzv1eLgc5CCnKkMVUj+PgNiv0nVIHAfeXmcxsqlsFEqWzqVfzMAcjagwABwZP+vO5cF+LTAAA=="
+      "placeholder": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAwABUB8JZgCdADp9PZLP8ciAP7tjfRT6lcqWNvwSF/dE1aBiqkfx8eoG9yB1qlMKF2kN+Mu3x1jTPrrlXPKAAP5hACYIhABwrgAAAA="
     },
     {
       "src": "/images/portfolio/stereo/boxplot.png",
@@ -2001,110 +2241,6 @@
       "width": 512,
       "height": 419,
       "placeholder": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAwAgCdASoQAA0ABUB8JaACdIExGCb2Oc54QAD+8dlsERHlEiSfyzGL7b3cS52ex1L2Fw94S3KZdzyg+TuW6BOd42uqkad0nIFZe45KNAAAAA=="
-    },
-    {
-      "src": "/images/portfolio/field-microscopy-studio/01-explore-channels.webp",
-      "widths": [
-        160,
-        320,
-        640,
-        960,
-        1280
-      ],
-      "width": 1920,
-      "height": 1080,
-      "placeholder": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoQAAkABUB8JYgAAsZMgBr5UAD+7xAH/L4CglPq2MmI+bZp3SxlVR2/tjY7AAAA"
-    },
-    {
-      "src": "/images/portfolio/field-microscopy-studio/02-volume-exploration.webp",
-      "widths": [
-        160,
-        320,
-        640,
-        960,
-        1280
-      ],
-      "width": 1920,
-      "height": 1080,
-      "placeholder": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAACwAQCdASoQAAkABUB8JZwAAvh2l8zAAP7u/zYV1PfhAAAA"
-    },
-    {
-      "src": "/images/portfolio/field-microscopy-studio/03-processing-recipe.webp",
-      "widths": [
-        160,
-        320,
-        640,
-        960,
-        1280
-      ],
-      "width": 1920,
-      "height": 1080,
-      "placeholder": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAADQAQCdASoQAAkABUB8JZwC7AEPCq9EAAD+6/MKStVLLp91FAA="
-    },
-    {
-      "src": "/images/portfolio/field-microscopy-studio/04-linked-volume-review.webp",
-      "widths": [
-        160,
-        320,
-        640,
-        960,
-        1280
-      ],
-      "width": 1920,
-      "height": 1080,
-      "placeholder": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAAAwAQCdASoQAAkABUB8JZwAA3AA/u/iZjjYFxWKqIsxRpCAAAA="
-    },
-    {
-      "src": "/images/portfolio/field-microscopy-studio/05-candidate-measurements.webp",
-      "widths": [
-        160,
-        320,
-        640,
-        960,
-        1280
-      ],
-      "width": 1920,
-      "height": 1080,
-      "placeholder": "data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAAAwAQCdASoQAAkABUB8JZwAA3AA/u+gX5yNOeEAAAA="
-    },
-    {
-      "src": "/images/portfolio/field-microscopy-studio/06-manual-annotation.webp",
-      "widths": [
-        160,
-        320,
-        640,
-        960,
-        1280
-      ],
-      "width": 1920,
-      "height": 1080,
-      "placeholder": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAADQAQCdASoQAAkABUB8JYwAAvmFchKbwAD+8NOEVGGbEyhwkCIzY/SiVAA="
-    },
-    {
-      "src": "/images/portfolio/field-microscopy-studio/07-neurite-volume.webp",
-      "widths": [
-        160,
-        320,
-        640,
-        960,
-        1280
-      ],
-      "width": 1920,
-      "height": 1080,
-      "placeholder": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAACwAQCdASoQAAkABUB8JZwAAveCqSoAAP7vHA/6jreTCAAA"
-    },
-    {
-      "src": "/images/portfolio/field-microscopy-studio/cover.jpg",
-      "widths": [
-        160,
-        320,
-        640,
-        960,
-        1280
-      ],
-      "width": 1920,
-      "height": 1080,
-      "placeholder": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAAAwAQCdASoQAAkABUB8JYgAA3AA/u+CICflDmHrYrVKz6t5opJyMn8NMgKYNllRe8gdYwAA"
     }
   ]
 }

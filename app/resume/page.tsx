@@ -1,5 +1,7 @@
+import { SiteIcon } from '@/components/site-icon'
 import fs from 'node:fs'
 import path from 'node:path'
+import Link from 'next/link'
 
 import { LlmMarkdown } from '@/components/llm-markdown'
 import { RevealTitle } from '@/components/reveal-title'
@@ -45,18 +47,44 @@ export default function ResumePage() {
         </p>
         <RevealTitle text="Software, AI, and research, on paper." className="resume-title" />
         <p className="pj-lede">Rutgers CS + Math, May 2027. Recent: applied AI at New York Life, Scarlet Sync, Lykke.</p>
+        <p className="mt-4 max-w-2xl leading-7 text-text-muted">
+          I like turning a messy problem into something people can use. I&apos;m interested in software
+          engineering and AI work where I can build useful tools, learn from a team, and follow an idea
+          through to a working product.
+        </p>
         <div className="pj-actions">
           <ResumeLink source="resume_page" download className="pj-btn pj-btn-primary">
             Download PDF ↓
           </ResumeLink>
           <ResumeLink source="resume_page" className="pj-btn">
-            Open in new tab ↗
+            Open in new tab <SiteIcon name="external" />
           </ResumeLink>
           <a href="https://www.linkedin.com/in/akash---dubey/" target="_blank" rel="noreferrer" className="pj-btn">
-            LinkedIn ↗
+            LinkedIn <SiteIcon name="external" />
+          </a>
+          <a href="https://github.com/AkeBoss-tech" target="_blank" rel="noreferrer" className="pj-btn">
+            GitHub <SiteIcon name="external" />
           </a>
         </div>
       </header>
+
+      <section className="mt-8 max-w-3xl" aria-labelledby="resume-impact">
+        <h2 id="resume-impact" className="eyebrow">Selected impact</h2>
+        <ul className="mt-4 space-y-3 text-text-muted leading-7">
+          <li>
+            <Link href="/projects/scarlet-sync" className="text-text underline underline-offset-4">Scarlet Sync</Link>
+            {' '}— founded a Rutgers planning tool that brings courses, schedules, and degree requirements together.
+          </li>
+          <li>
+            <Link href="/projects/lykke" className="text-text underline underline-offset-4">Lykke</Link>
+            {' '}— built AI workflows that turn course materials into study tools and explanations with sources.
+          </li>
+          <li>
+            <Link href="/experience/new-york-life" className="text-text underline underline-offset-4">New York Life</Link>
+            {' '}— worked on applied AI prototypes, knowledge workflows, and developer tools during my internship.
+          </li>
+        </ul>
+      </section>
 
       {pages.length ? (
         <section className="resume-sheets" aria-label="Resume preview">

@@ -3,6 +3,18 @@
   "slug": "dual-arm-tamp-pipeline",
   "title": "Dual-Arm Task and Motion Planning Pipeline",
   "subtitle": "TAMP connects symbolic task choices to geometric motion checks so a robot plan is both logical and physically executable.",
+  "lesson": {
+    "question": "Why can a valid handoff plan fail halfway through?",
+    "idea": "A task planner can name a sensible order of actions while leaving the exact poses undecided. A handoff adds a joint requirement. Both arms need compatible poses and a way to reach them together.",
+    "prompt": "Each arm reaches the same target in an empty scene. What is still unresolved?",
+    "choices": [
+      "Whether either arm can reach the target alone",
+      "Whether the two motions can coexist"
+    ],
+    "correct": 1,
+    "reason": "Two paths can occupy the same space at the same time. Checking the combined motion can rule out a handoff that passed both individual tests.",
+    "demo": true
+  },
   "domain": "Robotics planning",
   "difficulty": "Advanced",
   "summary": "The TAMP research direction proposes using planning traces to train feasibility, scheduling, and duration guidance while preserving final motion verification.",

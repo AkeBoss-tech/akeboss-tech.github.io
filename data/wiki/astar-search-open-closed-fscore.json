@@ -3,6 +3,18 @@
   "slug": "astar-search-open-closed-fscore",
   "title": "A* Search: Open Set, Closed Set, and f-score",
   "subtitle": "A* finds paths by balancing the cost already paid with a heuristic estimate of what remains.",
+  "lesson": {
+    "question": "Why would A* expand the more expensive route first?",
+    "idea": "Each frontier entry combines the cost already paid with an estimate of the remaining cost. A more expensive start can still have the lowest estimated total. The search can revise that estimate as it discovers obstacles.",
+    "prompt": "Route A has cost 4 with 2 left to go. Route B has cost 2 with 5 left. Which leaves the queue first?",
+    "choices": [
+      "Route A",
+      "Route B"
+    ],
+    "correct": 0,
+    "reason": "A scores 6 and B scores 7. Now raise A’s estimate to 4. B wins even though neither route has changed its cost so far.",
+    "demo": true
+  },
   "domain": "Algorithms",
   "difficulty": "Foundational",
   "summary": "The path finder project visualizes A* through grid cells, obstacles, heuristics, and the final path.",
@@ -68,7 +80,7 @@
       "heading": "Open and Closed Sets",
       "body": [
         "The open set stores frontier nodes that might still lead to the best path. The closed set stores nodes already expanded.",
-        "Walls or obstacles are never expanded. The final path appears when the goal is reached and parent pointers are traced backward."
+        "A valid route to the goal may enter the queue before the cheapest one. With a consistent heuristic, stop when the goal is removed as the minimum, then follow its parent pointers back to the start."
       ],
       "table": {
         "columns": ["Set", "Meaning"],

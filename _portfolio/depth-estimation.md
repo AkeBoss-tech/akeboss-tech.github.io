@@ -1,6 +1,6 @@
 ---
 title: "MSDS Final: Depth Estimation"
-excerpt: "CTE Partnerships a website bringing information about local businesses together!"
+excerpt: "A comparison of camera-based methods for estimating how far away an object is, checked against measured distances."
 image: "/images/portfolio/stereo/stereo_disparity_map.png"
 collection: portfolio
 date: 2024-01-12

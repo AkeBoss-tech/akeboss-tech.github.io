@@ -1,3 +1,4 @@
+import { SiteIcon } from '@/components/site-icon'
 import { LlmMarkdown } from '@/components/llm-markdown'
 import { ResponsiveImage } from '@/components/responsive-image'
 import Link from 'next/link'
@@ -53,6 +54,21 @@ export default function AboutPage() {
               Browse projects
             </Link>
           </div>
+        </div>
+      </section>
+      <section className="photo-notes">
+        <h2>From the field</h2>
+        <div>
+          {[
+            ['/writing/robotics-development', '/images/posts/frc24/comp/image5.jpg', 'Programming with Team 1257'],
+            ['/projects/tamp-research', '/images/homepage/arc-lab/setup.png', 'Planning for two robot arms'],
+            ['/experience/new-york-life', '/images/homepage/2026-05-29/nyl.avif', 'Applied AI at New York Life'],
+          ].map(([href, src, title]) => (
+            <Link key={href} href={href}>
+              <ResponsiveImage src={src} alt="" sizes="(max-width: 740px) 88vw, 360px" />
+              {title} <SiteIcon name="diagonal" />
+            </Link>
+          ))}
         </div>
       </section>
     </div>

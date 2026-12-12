@@ -1,3 +1,4 @@
+import { SiteIcon } from '@/components/site-icon'
 import { LlmMarkdown } from '@/components/llm-markdown'
 import { ResponsiveImage } from '@/components/responsive-image'
 import type { Metadata } from 'next'
@@ -83,7 +84,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       <LlmMarkdown content={llmMarkdown} />
       <section className="max-w-4xl">
         <Link href="/writing" className="eyebrow inline-flex items-center gap-2 text-text-soft hover:text-text">
-          ← Back to writing
+          <SiteIcon name="back" /> Back to writing
         </Link>
         <div className="mt-6 flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-text-soft">
           <span>{formatDate(post.date)}</span>
@@ -94,7 +95,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         {post.excerpt ? <p className="mt-5 max-w-3xl text-lg leading-8 text-text-muted">{post.excerpt}</p> : null}
       </section>
 
-      {post.image ? (
+      {post.image && !post.content.includes(post.image) ? (
         <section className="mt-8">
           <div className="panel-soft overflow-hidden rounded-[32px]">
             <ResponsiveImage
@@ -109,22 +110,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       ) : null}
 
       <section className="mt-10">
-        <div className="panel-soft rounded-[28px] p-5 sm:p-6">
-          <p className="eyebrow">Why it matters</p>
-          <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-            <p className="max-w-3xl text-sm leading-7 text-text-muted">
-            The writing pages are part of the portfolio story, not a separate archive. They capture the thinking, context, and personal momentum behind the projects.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {post.tags.map((tag) => (
-                <span key={tag} className="tag">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
+        <div className="flex flex-wrap gap-2">
+          {post.tags.map(tag => <span key={tag} className="tag">{tag}</span>)}
         </div>
-
         <article className="panel mt-8 rounded-[32px] px-6 py-7 sm:px-8 sm:py-9">
           <Markdown content={post.content} className="writing-prose" />
         </article>

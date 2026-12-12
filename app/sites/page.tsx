@@ -1,3 +1,4 @@
+import { SiteIcon } from '@/components/site-icon'
 import Link from 'next/link'
 
 import { buildPageMetadata } from '@/lib/seo'
@@ -29,7 +30,7 @@ export default function SitesPage() {
             <p className="mt-4 text-sm leading-7 text-text-muted">{site.description}</p>
             <div className="mt-auto flex flex-wrap gap-4 pt-7 text-sm">
               <a href={site.href} target="_blank" rel="noreferrer" className="story-link text-text hover:text-accent">
-                Open site ↗
+                Open site <SiteIcon name="external" />
               </a>
               {site.projectHref ? (
                 <Link href={site.projectHref} className="story-link text-text-muted hover:text-text">

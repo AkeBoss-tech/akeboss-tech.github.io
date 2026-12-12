@@ -19,7 +19,7 @@ function switchTheme(next: string, x: number, y: number, setTheme: (theme: strin
   }
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (!document.startViewTransition || reduceMotion) {
+  if (!document.startViewTransition || document.hidden || reduceMotion) {
     apply()
     return
   }
@@ -36,7 +36,7 @@ function switchTheme(next: string, x: number, y: number, setTheme: (theme: strin
       { clipPath: [`circle(0px at ${originX}px ${originY}px)`, `circle(${radius}px at ${originX}px ${originY}px)`] },
       { duration: 700, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', pseudoElement: '::view-transition-new(root)' },
     )
-  })
+  }, () => { /* The browser can skip the animation when the tab is hidden. */ })
   transition.finished.finally(() => root.classList.remove('theme-swap'))
 }
 

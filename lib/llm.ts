@@ -235,9 +235,13 @@ export function buildResumeLlmMarkdown() {
     '',
     '## Highlights',
     bulletList([
-      'Short summary of experience and focus areas',
+      'Rutgers Computer Science and Mathematics, anticipated May 2027.',
+      `Scarlet Sync: Rutgers course, schedule, and degree planning. ${absoluteUrl('/projects/scarlet-sync')}`,
+      `Lykke: course-grounded AI workflows and study tools. ${absoluteUrl('/projects/lykke')}`,
+      `New York Life: applied AI prototypes, knowledge workflows, and developer tools. ${absoluteUrl('/experience/new-york-life')}`,
       `PDF resume: ${absoluteUrl('/files/resume.pdf')}`,
-      'External profile link to LinkedIn',
+      'LinkedIn: https://www.linkedin.com/in/akash---dubey/',
+      'GitHub: https://github.com/AkeBoss-tech',
     ]),
   ].join('\n')
 }
@@ -247,6 +251,8 @@ export function buildContactLlmMarkdown() {
     '# Contact',
     '',
     'Contact page for internships, research, product work, collaborations, and general outreach.',
+    '',
+    'Employers, recruiters, researchers, and fellow builders are welcome to discuss engineering opportunities, research questions, projects, and feedback.',
     '',
     '## Contact methods',
     bulletList([

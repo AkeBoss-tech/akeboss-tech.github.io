@@ -3,6 +3,17 @@
   "slug": "model-size-speed-accuracy-tradeoffs",
   "title": "Model Size, Speed, and Accuracy Trade-Offs",
   "subtitle": "Small-model engineering chooses a Pareto point across task quality, latency, throughput, memory, and operational constraints.",
+  "lesson": {
+    "question": "Why can a model fit in memory and still fail at runtime?",
+    "idea": "The weights occupy memory before the first request arrives. Intermediate calculations and stored context consume more as requests run. A weight estimate gives a lower bound on the memory a deployment will need.",
+    "prompt": "Three billion weights use two bytes each. How much room remains on an 8 GB device before runtime costs, using decimal GB?",
+    "choices": [
+      "About 5 GB",
+      "About 2 GB"
+    ],
+    "correct": 1,
+    "reason": "The weights occupy 6 GB. The remaining 2 GB must cover the rest of the workload. Test the intended batch size and context length before declaring a fit."
+  },
   "domain": "AI research",
   "difficulty": "Advanced",
   "summary": "The SLM research project studies small-model post-training, quantization, structural pruning, and HPC execution for GSM8K math reasoning.",

@@ -9,7 +9,6 @@ import { ContactIconLinks } from '@/components/contact-icon-links'
 import { GradientDescentBackground } from '@/components/gradient-descent-background'
 import { HomeIntroLines } from '@/components/home-intro-lines'
 import { ResponsiveImage } from '@/components/responsive-image'
-import { ThemeToggle } from '@/components/theme-toggle'
 import type { Project } from '@/lib/content'
 
 type HomeYoshiSceneProps = {
@@ -544,9 +543,6 @@ function ClosingSection() {
           <a href="/akash-dubey.vcf" download className="gd-end-contact-shortcut" title="Add to Contacts">
             <span>Add to Contacts</span>
           </a>
-          <div className="gd-end-theme">
-            <ThemeToggle className="gd-end-theme-button" />
-          </div>
         </div>
         <ContactIconLinks className="gd-end-icons" />
         <div className="home-closing-buttons">
@@ -570,8 +566,8 @@ function HomeGradientDescentStage({ points, topBackgroundRef }: HomeGradientDesc
   const scrollLabelRef = useRef<HTMLDivElement | null>(null)
   const [sceneReady, setSceneReady] = useState(false)
   const headlineText = '“Make machines that make things. Take actions that enable action.”'
-  const { resolvedTheme } = useTheme()
-  const currentTheme = resolvedTheme === 'light' ? 'light' : 'dark'
+  const { forcedTheme, resolvedTheme } = useTheme()
+  const currentTheme = (forcedTheme ?? resolvedTheme) === 'light' ? 'light' : 'dark'
 
   useEffect(() => {
     const section = sectionRef.current

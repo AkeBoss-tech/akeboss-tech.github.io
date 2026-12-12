@@ -42,8 +42,7 @@ export default function ExperiencePage() {
           <span>{firstYear} → now</span>
           <span>{lifeEvents.length} moments</span>
         </p>
-        <RevealTitle text="Everything so far." className="lt-title" />
-        <p className="pj-lede">School, work, research, and the things I built along the way. Scroll through it, or filter by kind.</p>
+        <RevealTitle text="Experience" className="lt-title" />
       </header>
       <LifeTimeline events={lifeEvents} />
     </div>

@@ -1,6 +1,6 @@
 ---
 title: "NOSTRADAMUS — NJ Geospatial Intelligence Platform"
-excerpt: "A 3D geospatial simulation platform for New Jersey with live flight tracking, drone flythrough, and layered economic & infrastructure data"
+excerpt: "An interactive New Jersey map combining flight tracking, economic data, and 3D views to explore places from different angles."
 image: "/images/portfolio/nostradamus/hero.png"
 collection: portfolio
 date: 2025-05-04
@@ -8,6 +8,9 @@ tags: [AI, Research]
 featured: true
 rank: 2
 ---
+
+For example, a visitor can explore a New Jersey location in 3D, view nearby flight activity, or switch to economic data layers. Bringing those views together makes the map a place to ask questions about a region.
+
 
 <img src='/images/portfolio/nostradamus/hero.png' width='100%' align='center'>
 

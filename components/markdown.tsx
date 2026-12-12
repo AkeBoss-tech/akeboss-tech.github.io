@@ -1,3 +1,4 @@
+import type { Element, Root } from 'hast'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
@@ -6,6 +7,24 @@ import rehypeKatex from 'rehype-katex'
 import rehypeSlug from 'rehype-slug'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import { ResponsiveImage } from '@/components/responsive-image'
+
+// Preserve existing linked figures and make local diagrams inspectable at full resolution.
+function linkFigures() {
+  function visit(parent: Root | Element) {
+    parent.children.forEach((child, index) => {
+      if (child.type !== 'element' || child.tagName === 'a') return
+      const src = child.properties.src
+      if (child.tagName === 'img' && typeof src === 'string' && src.startsWith('/images/')) {
+        parent.children[index] = {
+          type: 'element', tagName: 'a',
+          properties: { href: src, className: ['full-figure'], title: 'Open full-size image' },
+          children: [child],
+        }
+      } else visit(child)
+    })
+  }
+  return visit
+}
 
 function fallbackImageAlt(src?: string) {
   if (!src) return 'Content image'
@@ -31,6 +50,7 @@ export function Markdown({ content, className }: { content: string; className?: 
         remarkPlugins={[remarkGfm, remarkMath]}
         rehypePlugins={[
           rehypeRaw,
+          linkFigures,
           rehypeKatex,
           rehypeSlug,
           [rehypeAutolinkHeadings, { behavior: 'append' }],

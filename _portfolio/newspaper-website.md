@@ -1,6 +1,6 @@
 ---
 title: "The Campus Chronicle Website"
-excerpt: "The UCVTS Newspaper Club's new website!"
+excerpt: "A custom website for our school newspaper, built to make articles easier to publish, organize, and read."
 image: "/images/portfolio/newspaper/science_page.png"
 collection: portfolio
 date: 2024-02-18

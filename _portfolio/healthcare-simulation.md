@@ -1,6 +1,6 @@
 ---
 title: "Healthcare Simulation at Rutgers Health Hack"
-excerpt: "Synthetic patient encounters, faculty authoring, evidence-linked feedback, and a playable hospital world—and what building them taught us about deploying AI in healthcare."
+excerpt: "Team-built hackathon prototypes for practicing patient conversations, reviewing feedback, and exploring a virtual hospital."
 image: "/images/portfolio/healthcare-simulation/patient-encounter.jpg"
 collection: portfolio
 date: "2026-10-11"

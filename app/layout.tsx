@@ -1,5 +1,6 @@
 import './globals.css'
 import './redesign.css'
+import './remix.css'
 import type { Metadata } from 'next'
 import type { Viewport } from 'next'
 import { IBM_Plex_Sans, Inconsolata, Instrument_Serif } from 'next/font/google'
@@ -77,11 +78,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'dark light',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f6f8fb' },
-    { media: '(prefers-color-scheme: dark)', color: '#02070d' },
-  ],
+  colorScheme: 'dark',
+  themeColor: '#090c16',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

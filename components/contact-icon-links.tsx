@@ -14,7 +14,7 @@ export const contactLinks = [
 
 type ContactIcon = (typeof contactLinks)[number]['icon']
 
-function ContactIcon({ icon }: { icon: ContactIcon }) {
+export function ContactIcon({ icon }: { icon: ContactIcon }) {
   const shared = {
     fill: 'none',
     stroke: 'currentColor',

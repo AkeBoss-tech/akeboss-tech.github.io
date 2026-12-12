@@ -14,6 +14,10 @@ const sourceStatuses = new Set(['Implemented', 'In progress', 'Pilot-ready', 'Re
 const pages = files.map((file) => {
   const page = JSON.parse(fs.readFileSync(path.join(wikiDir, file), 'utf8'))
   const fail = (message) => { throw new Error(`${file}: ${message}`) }
+  const lesson = page.lesson
+  if (!lesson?.question || !lesson.idea || !lesson.prompt || !lesson.reason ||
+      lesson.choices?.length !== 2 || new Set(lesson.choices).size !== 2 ||
+      !lesson.choices.every(Boolean) || ![0, 1].includes(lesson.correct)) fail('invalid lesson or knowledge check')
   if (page.schemaVersion !== 2) fail('unsupported schema version')
   if (`${page.slug}.json` !== file) fail('filename must match slug')
   if (!page.title || !page.subtitle || !page.summary) fail('missing required metadata')

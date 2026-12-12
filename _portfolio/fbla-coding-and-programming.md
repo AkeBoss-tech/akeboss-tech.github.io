@@ -1,6 +1,6 @@
 ---
 title: "FBLA Coding and Programming Project"
-excerpt: "CTE Partnerships a website bringing information about local businesses together!"
+excerpt: "A searchable community-partner directory that helps students find information about local businesses and organizations."
 image: "/images/portfolio/fbla/search.png"
 collection: portfolio
 date: 2024-03-12

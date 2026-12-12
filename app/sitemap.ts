@@ -1,3 +1,4 @@
+import { primers } from '@/lib/course-primers'
 import type { MetadataRoute } from 'next'
 import { getPosts, getProjects } from '@/lib/content'
 import { absoluteUrl } from '@/lib/seo'
@@ -12,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/projects',
     '/sites',
     '/wiki',
+    '/wiki/courses',
+    ...primers.map(page => `/wiki/courses/${page.slug}`),
     '/writing',
     '/story',
     '/contact',

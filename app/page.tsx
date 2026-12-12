@@ -1,5 +1,5 @@
 import { LlmMarkdown } from '@/components/llm-markdown'
-import { HomeStory } from '@/components/home-story'
+import { RemixHome } from '@/components/remix-home'
 import { getProjects } from '@/lib/content'
 import { buildHomeLlmMarkdown } from '@/lib/llm'
 import { buildPageMetadata, siteName, siteUrl } from '@/lib/seo'
@@ -46,7 +46,7 @@ export default function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <LlmMarkdown content={llmMarkdown} />
-      <HomeStory projects={projects} />
+      <RemixHome />
     </>
   )
 }

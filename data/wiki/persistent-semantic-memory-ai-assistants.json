@@ -3,6 +3,17 @@
   "slug": "persistent-semantic-memory-ai-assistants",
   "title": "Persistent Semantic Memory for AI Assistants",
   "subtitle": "Semantic memory lets an assistant retrieve relevant past context instead of treating every conversation as isolated.",
+  "lesson": {
+    "question": "When should the most relevant memory lose?",
+    "idea": "Semantic similarity can find an old preference even after the user has corrected it. The assistant needs to track which statement supersedes which and whether a preference applies to this request.",
+    "prompt": "An old note says mornings. A later correction says afternoons for this project. Which governs a meeting for that project?",
+    "choices": [
+      "The note closest to the wording of the query",
+      "The scoped correction"
+    ],
+    "correct": 1,
+    "reason": "The older note may still apply elsewhere. Recording the scope of the change avoids turning a project-specific correction into a global preference."
+  },
   "domain": "AI agents",
   "difficulty": "Intermediate",
   "summary": "The in-progress personal assistant project describes embeddings and ChromaDB retrieval for preferences, files, and past conversations.",

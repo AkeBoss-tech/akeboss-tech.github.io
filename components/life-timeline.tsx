@@ -1,5 +1,6 @@
 'use client'
 
+import { SiteIcon } from '@/components/site-icon'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import Link from 'next/link'
@@ -32,7 +33,7 @@ function EventCard({ event, side }: { event: LifeEvent; side: 'left' | 'right' }
         </span>
         {event.role ? <span className="lt-role">{event.role}</span> : null}
         <span className="lt-text">{event.body}</span>
-        {event.href ? <span className="lt-more">Read more →</span> : null}
+        {event.href ? <span className="lt-more">Read more <SiteIcon name="arrow" /></span> : null}
       </span>
     </>
   )

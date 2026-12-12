@@ -1,12 +1,15 @@
 ---
 title: "KRAIL - Local-First Knowledge Runtime"
-excerpt: "A repo-backed knowledge runtime for auditable agent work, with capture, search, think envelopes, markdown graphs, workflows, integrity records, and MCP tools."
+excerpt: "A local knowledge toolkit that helps people and AI agents save project context and trace answers back to their sources."
 image: "/images/portfolio/knowledge/hero.svg"
 collection: portfolio
 tags: [AI, Infrastructure, Research]
 rank: 5
 date: 2026-06-18
 ---
+
+For example, a project decision can stay linked to the notes and files that informed it, so the next person or agent can check the reasoning before continuing.
+
 
 <img src='/images/portfolio/knowledge/hero.svg' width='100%' align='center'>
 

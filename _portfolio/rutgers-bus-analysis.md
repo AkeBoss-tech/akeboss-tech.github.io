@@ -1,6 +1,6 @@
 ---
 title: "Rutgers Bus Analysis"
-excerpt: "A comprehensive data analysis of the Rutgers University bus transit system"
+excerpt: "An analysis of Rutgers bus movements and passenger loads to explore when and where service gets crowded."
 image: "/images/portfolio/bus/image-1.png"
 collection: portfolio
 date: 2024-12-10

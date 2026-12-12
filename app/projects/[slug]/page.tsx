@@ -1,3 +1,4 @@
+import { SiteIcon } from '@/components/site-icon'
 import { LlmMarkdown } from '@/components/llm-markdown'
 import { ResponsiveImage } from '@/components/responsive-image'
 import type { Metadata } from 'next'
@@ -21,18 +22,19 @@ function formatYear(date: string) {
 function ProjectTile({ project }: { project: Project }) {
   return (
     <Link href={`/projects/${project.slug}`} className="pj-tile reveal" data-spotlight style={{ '--pj-hue': projectHue(project.slug) } as React.CSSProperties}>
-      <span className="pj-tile-media">
-        {project.image ? (
+      {project.image ? (
+        <span className="pj-tile-media">
           <ViewTransition name={`project-cover-${project.slug}`}>
             <ResponsiveImage src={project.image} alt="" sizes="(max-width: 768px) 92vw, 26rem" />
           </ViewTransition>
-        ) : null}
-      </span>
+        </span>
+      ) : null}
       <span className="pj-tile-body">
         <span className="pj-tile-tags">{project.tags.slice(0, 2).join(' · ')}</span>
         <span className="pj-tile-title">{project.title}</span>
         <span className="pj-tile-excerpt">{project.excerpt}</span>
       </span>
+      <SiteIcon name="diagonal" size={21} />
     </Link>
   )
 }
@@ -110,8 +112,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <LlmMarkdown content={llmMarkdown} />
       <div className="wiki-progress" aria-hidden="true" />
 
-      <header className="pj-hero container-wide">
-        <Link href="/projects" className="pj-back">← All projects</Link>
+      <div className="case-intro container-wide">
+      <header className="pj-hero">
+        <Link href="/projects" className="pj-back"><SiteIcon name="back" /> All projects</Link>
         <p className="pj-meta">
           {[year, ...project.tags.slice(0, 3), project.reading].filter(Boolean).map((item) => <span key={item}>{item}</span>)}
         </p>
@@ -121,31 +124,36 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <div className="pj-actions">
             {liveLink ? (
               <a href={liveLink.url} target="_blank" rel="noreferrer" className="pj-btn pj-btn-primary">
-                {/^check it out|^here$|^link$/i.test(liveLink.label) ? 'Open the project' : liveLink.label} ↗
+                {/^check it out|^here$|^link$/i.test(liveLink.label) ? 'Open the project' : liveLink.label} <SiteIcon name="external" />
               </a>
             ) : null}
             {sourceLink ? (
               <a href={sourceLink.url} target="_blank" rel="noreferrer" className="pj-btn">
-                Source code ↗
+                Source code <SiteIcon name="external" />
               </a>
             ) : null}
           </div>
         ) : null}
       </header>
 
-      <figure className="pj-cover container-wide">
+      {project.image && !project.content.includes(project.image) ? (
+      <figure className="pj-cover">
+        <a className="full-figure" href={project.image} title="Open full-size image">
         <div className={`pj-cover-frame ${slug === 'scarlet-sync' ? 'pj-cover-interface' : ''}`}>
           <ViewTransition name={`project-cover-${project.slug}`}>
             <ResponsiveImage
-              src={project.image || '/images/portfolio/home.png'}
+              src={project.image}
               alt={`${project.title} cover`}
-              sizes="(max-width: 1024px) 94vw, 72rem"
+              sizes="(max-width: 1024px) 94vw, 36rem"
               loading="eager"
               fetchPriority="high"
             />
           </ViewTransition>
         </div>
+        </a>
       </figure>
+      ) : null}
+      </div>
 
       <div className={`pj-layout container-wide ${toc.length > 1 ? '' : 'pj-layout-solo'}`}>
         {toc.length > 1 ? (
@@ -166,7 +174,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         {next ? (
           <Link href={`/projects/${next.slug}`} className="pj-next reveal" data-spotlight style={{ '--pj-hue': projectHue(next.slug) } as React.CSSProperties}>
             <span className="pj-next-copy">
-              <span className="pj-next-label">Next project →</span>
+              <span className="pj-next-label">Next project <SiteIcon name="arrow" /></span>
               <span className="pj-next-title">{next.title}</span>
               <span className="pj-next-excerpt">{next.excerpt}</span>
             </span>
@@ -197,8 +205,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               {explainers.map((page) => (
                 <Link key={page.slug} href={`/wiki/${page.slug}`} className="pj-explainer reveal" data-spotlight>
                   <span>{page.domain}</span>
-                  <strong>{page.title}</strong>
-                  <em>{page.subtitle}</em>
+                  <strong>{page.lesson.question}</strong>
+                  <em>{page.title}</em>
                 </Link>
               ))}
             </div>
@@ -206,7 +214,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         ) : null}
 
         <p className="pj-all">
-          <Link href="/projects">Browse all {projects.length} projects →</Link>
+          <Link href="/projects">Browse all {projects.length} projects <SiteIcon name="arrow" /></Link>
         </p>
       </section>
     </div>

@@ -1,98 +1,93 @@
 {
   "schemaVersion": 2,
   "slug": "synthetic-enhancer-design-pipeline",
-  "title": "Synthetic Enhancer Design Pipeline",
-  "subtitle": "Designing an enhancer is a constrained propose–predict–filter–test loop, not a request for the sequence with the largest model score.",
+  "title": "Interpreting regulatory predictions",
+  "subtitle": "What can a prediction establish about regulatory activity?",
+  "lesson": {
+    "question": "What can a prediction establish about regulatory activity?",
+    "idea": "A model score describes what a model expects in a specified context. A measurement describes what was observed. Keeping those two statements separate prevents a confident prediction from becoming an unsupported biological claim.",
+    "prompt": "Two models agree on the direction of a change. What can you report from that information alone?",
+    "choices": [
+      "A measured biological effect",
+      "Agreement between predictions"
+    ],
+    "correct": 1,
+    "reason": "Agreement may reflect shared assumptions or training data. The evidence here consists of two predictions. A claim of observed activity would require independent measurements."
+  },
   "domain": "Computational biology",
   "difficulty": "Advanced",
-  "summary": "Connect locus nomination, sequence optimization, multi-track prediction, controls, and experimental validation while keeping AlphaGenome outputs clearly separate from measured regulatory activity.",
-  "tags": ["Enhancers", "AlphaGenome", "Genomics", "Design"],
-  "sourceFiles": ["_portfolio/hic-tad-analysis.md"],
-  "sourceLinks": [{ "label": "HiC-TAD project", "href": "/projects/hic-tad-analysis" }],
+  "summary": "A predicted score and an observed outcome are different forms of evidence.",
+  "tags": [
+    "Enhancers",
+    "AlphaGenome",
+    "Genomics",
+    "Design"
+  ],
+  "sourceFiles": [
+    "_portfolio/hic-tad-analysis.md"
+  ],
+  "sourceLinks": [
+    {
+      "label": "HiC-TAD project",
+      "href": "/projects/hic-tad-analysis"
+    }
+  ],
   "externalSources": [
-    { "label": "Nature: AlphaGenome sequence-to-function model", "href": "https://www.nature.com/articles/s41586-025-10014-0" },
-    { "label": "Google DeepMind: AlphaGenome overview", "href": "https://deepmind.google/blog/alphagenome-ai-for-better-understanding-the-genome/" },
-    { "label": "Google DeepMind: AlphaGenome SDK", "href": "https://github.com/google-deepmind/alphagenome" },
-    { "label": "Nature: Massively parallel reporter assays", "href": "https://www.nature.com/articles/nrg.2017.105" }
+    {
+      "label": "Nature: AlphaGenome sequence-to-function model",
+      "href": "https://www.nature.com/articles/s41586-025-10014-0"
+    },
+    {
+      "label": "Google DeepMind: AlphaGenome overview",
+      "href": "https://deepmind.google/blog/alphagenome-ai-for-better-understanding-the-genome/"
+    },
+    {
+      "label": "Google DeepMind: AlphaGenome SDK",
+      "href": "https://github.com/google-deepmind/alphagenome"
+    },
+    {
+      "label": "Nature: Massively parallel reporter assays",
+      "href": "https://www.nature.com/articles/nrg.2017.105"
+    }
   ],
   "artifact": {
     "type": "alphagenome",
     "title": "Predicted regulatory-track response",
     "description": "Change the deletion size index to see how regulatory tracks might remain stable or become disrupted. The values are pedagogical predictions, not experimental measurements."
   },
-  "contentBlocks": [
-    { "type": "heading", "level": 2, "text": "Design Is a Loop, Not a Single Prediction" },
-    { "type": "paragraph", "text": "A synthetic enhancer pipeline proposes sequence changes, predicts regulatory effects, checks cell-type specificity, filters for competing and structural effects, and then returns to sequence design. A model can rank hypotheses; only experiments can measure whether a construct works in its intended biological context." },
-    { "type": "html", "content": "<div class=\"concept-ladder\"><div><strong>Nominate locus</strong>Choose a region from chromatin structure, expression, or variant evidence.</div><div><strong>Propose sequence</strong>Add, remove, or optimize motifs under declared constraints.</div><div><strong>Predict tracks</strong>Compare accessibility, binding, expression, and contact outputs.</div><div><strong>Test</strong>Use negative, positive, sequence, and context controls in experiments.</div></div>" }
-  ],
   "sections": [
     {
-      "heading": "Definition: What Is Being Designed?",
+      "heading": "What the score represents",
       "body": [
-        "An enhancer is a cis-regulatory DNA element that can increase transcription from a compatible promoter in a particular cellular context. A synthetic enhancer is an engineered sequence intended to produce a chosen regulatory behavior. Its behavior depends on motif identities, orientation and spacing, surrounding sequence, promoter compatibility, chromatin state, genomic context, delivery method, and cell state.",
-        "The design target should therefore be a measurable specification, not merely 'high activity': for example, increased accessibility and reporter expression in one cell type, low activity in specified off-target cell types, preserved boundary-associated signals, and acceptable sequence constraints."
-      ],
-      "callout": "Mental model: design searches a multi-objective landscape. A candidate is a hypothesis satisfying several predicted constraints, not a proven biological device."
-    },
-    {
-      "heading": "Why Long Context and Multiple Tracks Matter",
-      "body": [
-        "AlphaGenome takes long DNA context and predicts many genomic modalities, including accessibility, histone modifications, transcription-factor binding, expression-related tracks, and contact maps across biological contexts. Comparing reference and edited sequences can expose predicted tradeoffs that a single accessibility score would hide.",
-        "The model's outputs are estimates learned from experimental datasets. They may inherit training-set biases, omit the intended cell state, miss delivery and integration effects, or extrapolate poorly for highly synthetic sequences. Agreement across predicted tracks is helpful but is not the same as independent experimental confirmation because the outputs share a model and training foundation."
-      ],
-      "table": {
-        "columns": ["Signal or constraint", "Design question", "What it cannot prove alone"],
-        "rows": [
-          ["ATAC or DNase", "Is local accessibility predicted to rise?", "Enhancer-driven transcription"],
-          ["H3K27ac", "Does predicted chromatin resemble active enhancer state?", "Causal enhancer activity"],
-          ["TF binding", "Were intended and unintended motif effects predicted?", "Occupancy in the target experiment"],
-          ["RNA-related tracks", "Is a desired expression change predicted?", "Phenotype or safety"],
-          ["Contact map or CTCF", "Could the edit affect 3D organization?", "Observed structural disruption"],
-          ["GC, repeats, motifs", "Does the sequence meet explicit construct constraints?", "Cell-type performance"]
-        ]
-      }
-    },
-    {
-      "heading": "Mechanics: Nominate, Propose, Score, and Filter",
-      "body": [
-        "First nominate a locus and target cell state using structural, regulatory, and biological evidence. Define the baseline sequence, intended promoter or genomic locus, allowed edit length, protected motifs, GC range, repeat limits, and the assays that will determine success. Splitting these choices before optimization reduces post-hoc storytelling.",
-        "Next generate candidates by motif insertion, constrained mutation, gradient-based relaxation, or another declared search method. Score every candidate against the same reference context and preserve the full vector of deltas rather than collapsing immediately to one number. Reject candidates that improve the target while violating off-target, structural, manufacturability, or diversity constraints.",
-        "The portfolio pipeline uses Hi-C structure for nomination, a CNN trained on AlphaGenome-derived accessibility predictions, gradient optimization, transcription-factor motif insertion, and AlphaGenome rescoring. Because the CNN labels and final rescoring both ultimately depend on model predictions, this is model-based triangulation—not independent biological validation."
+        "A prediction is a statement made by a model under a particular set of assumptions. Its scale and intended interpretation depend on the model. A higher value alone cannot establish what a cell did."
       ]
     },
     {
       "heading": "Worked Example",
       "body": [
-        "Assume a 200 bp candidate must increase a target-cell accessibility score by at least 0.08, keep off-target-cell change below 0.02, keep the absolute contact-map disruption score below 0.03, and maintain 40–60% GC. These numbers are illustrative decision thresholds, not biological standards. Three candidates produce predicted deltas A=(+0.12, +0.07, 0.01, 48% GC), B=(+0.09, +0.01, 0.02, 55% GC), and C=(+0.15, +0.00, 0.08, 51% GC), ordered as target accessibility, off-target accessibility, contact disruption, and GC.",
-        "Candidate B passes every declared filter. A fails cell-type specificity despite its larger target score; C fails the structural guardrail despite the largest accessibility gain. B is therefore the best candidate under this specification, but it is not 'validated.' It advances with shuffled-sequence and motif-ablation controls into a reporter assay, followed by endogenous-context perturbation if the scientific question requires it."
-      ],
-      "table": {
-        "columns": ["Candidate", "Target Δ", "Off-target Δ", "Contact disruption", "GC", "Decision"],
-        "rows": [
-          ["A", "+0.12", "+0.07", "0.01", "48%", "Reject: off-target activity"],
-          ["B", "+0.09", "+0.01", "0.02", "55%", "Advance to experiments"],
-          ["C", "+0.15", "+0.00", "0.08", "51%", "Reject: structural guardrail"],
-          ["Reference", "0.00", "0.00", "0.00", "53%", "Baseline control"]
-        ]
-      }
+        "Imagine two reports that cite the same underlying prediction. Counting the two reports as separate observations would double the apparent evidence without adding a measurement. Trace both claims back to the input they share."
+      ]
     },
     {
-      "heading": "Validation Ladder and Failure Modes",
+      "heading": "When models agree",
       "body": [
-        "Begin with computational controls: untouched reference, matched random edits, dinucleotide- or GC-matched sequences, motif ablations, reverse complements when meaningful, and multiple seeds or model perturbations. Hold out candidate families during evaluation so near-duplicates do not inflate apparent generalization.",
-        "A reporter assay tests sequence activity in the assay's delivery and promoter context, while an endogenous perturbation tests the native locus more directly. Chromatin accessibility, TF occupancy, expression, contact assays, and phenotype measurements answer different questions. A negative result can reflect a failed sequence, the wrong cell state, missing chromatin context, delivery failure, or an inaccurate prediction; the controls should help separate these explanations.",
-        "The project reports CNN and final candidate scores plus motif-associated score changes. Those are useful internal model outcomes, not experimental effect sizes. They should remain labeled as predictions until measured with replicated assays and prespecified success criteria."
-      ],
-      "callout": "Optimization exploits whatever the objective rewards—including model artifacts. Always inspect diverse candidates and test whether gains survive model, sequence, and experimental controls."
+        "Models can share data, assumptions and blind spots. Agreement can be informative about consistency, while the accuracy of the agreed prediction remains an open question."
+      ]
+    },
+    {
+      "heading": "How to read a claim",
+      "body": [
+        "Look for a clear distinction between what was predicted, what was measured and what remains uncertain. A defensible summary names the evidence behind each verb."
+      ]
     }
   ],
   "pitfalls": [
-    "Treating AlphaGenome or CNN scores as experimental enhancer activity.",
-    "Optimizing one predicted track while ignoring off-target cell types, expression, or 3D structure.",
-    "Calling rescoring by a model independent validation when training labels or objectives came from the same model family.",
-    "Letting the optimizer exploit out-of-distribution sequence patterns without diversity and plausibility checks.",
-    "Testing only a reporter construct and generalizing directly to the native chromosomal locus.",
-    "Skipping matched negative controls, motif ablations, replicates, or prespecified success thresholds."
+    "Calling a score an observed effect.",
+    "Counting two descriptions of one result as independent evidence.",
+    "Assuming confidence transfers across contexts."
   ],
-  "related": ["hic-contact-maps-tad-triangles", "multi-scale-tad-boundary-detection"]
+  "related": [
+    "hic-contact-maps-tad-triangles",
+    "multi-scale-tad-boundary-detection"
+  ]
 }
