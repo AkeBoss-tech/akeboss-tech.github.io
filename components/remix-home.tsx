@@ -50,6 +50,7 @@ export function RemixHome() {
         </div>
       </div>
       <PhotoStack />
+      <a className="scroll-cue" href="#work">Selected work <SiteIcon name="arrow" size={16} /></a>
     </section>
     <Motto />
     <section id="work">

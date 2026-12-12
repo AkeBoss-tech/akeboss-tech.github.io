@@ -223,3 +223,16 @@ export const lifeEvents: LifeEvent[] = [
     upcoming: true,
   },
 ]
+
+export function period(event: LifeEvent) {
+  if (event.upcoming) return 'Next'
+  return event.when.endsWith('– now') ? 'Now' : event.start.slice(0, 4)
+}
+
+const priority = (event: LifeEvent) => period(event) === 'Now' ? 0 : event.upcoming ? 2 : 1
+export const recentFirst = [...lifeEvents].sort((a, b) =>
+  priority(a) - priority(b) || b.start.localeCompare(a.start)
+)
+
+export const eventId = (event: LifeEvent) =>
+  'event-' + event.start + '-' + event.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')

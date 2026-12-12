@@ -1,3 +1,4 @@
+import { projectBriefs } from '@/lib/project-briefs'
 import { SiteIcon } from '@/components/site-icon'
 import { LlmMarkdown } from '@/components/llm-markdown'
 import { ResponsiveImage } from '@/components/responsive-image'
@@ -102,6 +103,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const liveLink = project.links.find((link) => !/github\.com/i.test(link.url))
   const sourceLink = project.links.find((link) => /github\.com/i.test(link.url))
   const year = formatYear(project.date)
+  const brief = projectBriefs[slug]
+  // Promote standalone opening artwork. Keep figures referenced by later sections in context.
+  const lines = project.content.split('\n')
+  const coverIndex = lines.findIndex(line => project.image && line.includes(project.image) && /^\s*(<img [^>]+>|!\[.*?\]\(.*?\))\s*$/.test(line))
+  let caption = ''
+  if (coverIndex >= 0 && coverIndex <= 5 && !lines[coverIndex + 1]?.trim()) {
+    const nextLine = lines[coverIndex + 2]?.trim()
+    if (nextLine && /^\*[^*].*\*$/.test(nextLine)) caption = nextLine
+    lines.splice(coverIndex, caption ? 3 : 1)
+  }
   const toc = project.sections.map((section) => ({ id: headingId(section.title), title: section.title.replace(/[*_`]/g, '') }))
 
   if (slug === 'scarlet-sync') toc.push({ id: 'behind-the-build', title: 'Behind the build' })
@@ -119,7 +130,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           {[year, ...project.tags.slice(0, 3), project.reading].filter(Boolean).map((item) => <span key={item}>{item}</span>)}
         </p>
         <RevealTitle text={project.title} className="pj-title" />
-        {project.excerpt ? <p className="pj-lede">{project.excerpt}</p> : null}
+        <p className="pj-lede">{brief?.[0] ?? project.excerpt}</p>
         {liveLink || sourceLink ? (
           <div className="pj-actions">
             {liveLink ? (
@@ -136,7 +147,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         ) : null}
       </header>
 
-      {project.image && !project.content.includes(project.image) ? (
+      {project.image ? (
       <figure className="pj-cover">
         <a className="full-figure" href={project.image} title="Open full-size image">
         <div className={`pj-cover-frame ${slug === 'scarlet-sync' ? 'pj-cover-interface' : ''}`}>
@@ -151,9 +162,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </ViewTransition>
         </div>
         </a>
+        {caption && <figcaption><Markdown content={caption} /></figcaption>}
       </figure>
       ) : null}
       </div>
+
+      {brief && <dl className="container-wide case-brief">
+        <div><dt>Contribution</dt><dd>{brief[1]}</dd></div>
+        <div><dt>{slug.endsWith('-research') ? 'Research focus' : 'Outcome'}</dt><dd>{brief[2]}</dd></div>
+      </dl>}
 
       <div className={`pj-layout container-wide ${toc.length > 1 ? '' : 'pj-layout-solo'}`}>
         {toc.length > 1 ? (
@@ -165,7 +182,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </nav>
         ) : null}
         <article className="pj-body">
-          <Markdown content={project.content} className="project-prose pj-prose" />
+          <Markdown content={lines.join('\n')} className="project-prose pj-prose" />
           {slug === 'scarlet-sync' ? <ScarletSyncMedia /> : null}
         </article>
       </div>

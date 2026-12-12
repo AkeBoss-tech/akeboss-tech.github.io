@@ -43,3 +43,19 @@
   .walk header {gap:4px}
   .course-filters button {padding:8px 12px}
 }
+.lesson-lab label {display:block;margin:20px 0 12px}
+.lesson-lab label strong {color:var(--accent);float:right}
+.lesson-lab input {display:block;width:100%;height:38px;accent-color:var(--accent);cursor:pointer}
+.lab-bar {display:grid;grid-template-columns:minmax(0,30%) 1fr auto;align-items:center;gap:12px;font-size:15px;margin:12px 0;overflow-wrap:anywhere}
+.lab-bar i {height:12px;position:relative;background:var(--line);border-radius:6px}
+.lab-bar b {position:absolute;height:100%;border-radius:6px;background:linear-gradient(90deg,#459bff,#79e9d4)}
+.lab-steps {display:flex;flex-wrap:wrap;gap:8px}
+.lab-steps span {padding:6px 12px;border-radius:8px;background:var(--wash);color:var(--accent)}
+.lesson-lab [aria-live] p {color:var(--text-muted);font-size:16px;line-height:1.55;margin:18px 0 0;border-top:1px solid var(--line);padding-top:16px}
+.primer .course-lab {margin:-6px 0 30px}
+.primer .course-lab summary {font-weight:600}
+.primer .course-lab .wiki-demo {margin-top:10px}
+.primer .course-lab .eyebrow {color:var(--text-soft)}
+.lesson-lab .wiki-demo-header h3 {overflow-wrap:anywhere}
+.course-application {margin-top:24px;border-left:2px solid var(--accent);padding-left:18px}
+.course-application a {font-weight:600;color:var(--accent)}

@@ -2,17 +2,19 @@
 
 import { SiteIcon } from '@/components/site-icon'
 import Link from 'next/link'
-import { useMemo, useState } from 'react'
+import { useFilter } from '../use-filter'
+import { useMemo } from 'react'
 
 import type { WikiPage } from '@/lib/wiki'
 
 type WikiSearchItem = Pick<WikiPage, 'slug' | 'title' | 'subtitle' | 'domain' | 'tags'> & { kind?: string, difficulty?: WikiPage["difficulty"] }
 
 export function WikiSearch({ pages, coursesOnly = false }: { pages: WikiSearchItem[], coursesOnly?: boolean }) {
-  const [kind, setKind] = useState('All')
-  const [query, setQuery] = useState('')
-  const [domain, setDomain] = useState('All')
-  const domains = useMemo(() => ['All', ...Array.from(new Set(pages.map((page) => page.domain)))], [pages])
+  const kinds = ['All', ...new Set(pages.map(page => page.kind ?? 'Project'))]
+  const domains = ['All', ...new Set(pages.map(page => page.domain))]
+  const [kind, setKind] = useFilter<string>('collection', 'All', kinds)
+  const [query, setQuery] = useFilter<string>('q', '')
+  const [domain, setDomain] = useFilter<string>('topic', 'All', domains)
 
   const filteredPages = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase()
@@ -29,7 +31,7 @@ export function WikiSearch({ pages, coursesOnly = false }: { pages: WikiSearchIt
   return (
     <section className="wiki-search-panel" aria-label="Search wiki explainers">
       <div className="course-filters" role="group" aria-label="Filter by collection">
-        {['All', ...new Set(pages.map(page => page.kind ?? 'Project'))].map(item => (
+        {kinds.map(item => (
           <button key={item} aria-pressed={kind === item} onClick={() => setKind(item)}>
             {item === 'Project' ? 'Projects' : item === 'Course' ? 'Courses' : item}
           </button>

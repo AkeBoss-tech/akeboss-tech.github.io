@@ -1,8 +1,9 @@
 'use client'
 
+import { useFilter } from './use-filter'
 import { SiteIcon } from '@/components/site-icon'
 import type { CSSProperties, ReactNode } from 'react'
-import { useCallback, useMemo, useState, ViewTransition } from 'react'
+import { useCallback, useMemo, ViewTransition } from 'react'
 import Link from 'next/link'
 import posthog from 'posthog-js'
 
@@ -283,10 +284,10 @@ export function ProjectFeedSearch({
   favoriteProjects: Project[]
   recentProjects: Project[]
 }) {
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useFilter<string>('q', '')
   // Label chips were removed; search already matches tags.
   const activeTag = ''
-  const [activeView, setActiveView] = useState<CuratedViewKey>('all')
+  const [activeView, setActiveView] = useFilter<CuratedViewKey>('view', 'all', curatedViews.map(view => view.key))
 
   const normalizedQuery = query.trim().toLowerCase()
   const allProjects = useMemo(
@@ -368,6 +369,9 @@ export function ProjectFeedSearch({
           />
         </label>
 
+        <select className="mobile-filter" aria-label="Project category" value={activeView} onChange={e => setActiveView(e.target.value as CuratedViewKey)}>
+          {curatedViews.map(view => <option key={view.key} value={view.key}>{view.label}</option>)}
+        </select>
         <div className="project-curated-views" aria-label="Curated views">
           {curatedViews.map((view) => (
             <button

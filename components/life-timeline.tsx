@@ -6,7 +6,8 @@ import type { CSSProperties } from 'react'
 import Link from 'next/link'
 
 import { ResponsiveImage } from '@/components/responsive-image'
-import { lifeKinds } from '@/lib/life-timeline'
+import { useFilter } from './use-filter'
+import { lifeKinds, period, eventId } from '@/lib/life-timeline'
 import type { LifeEvent, LifeKind } from '@/lib/life-timeline'
 
 function EventCard({ event, side }: { event: LifeEvent; side: 'left' | 'right' }) {
@@ -41,7 +42,8 @@ function EventCard({ event, side }: { event: LifeEvent; side: 'left' | 'right' }
   return (
     <li
       className={`lt-item lt-${side} ${event.upcoming ? 'lt-upcoming' : ''}`}
-      data-year={event.start.slice(0, 4)}
+      data-year={period(event)}
+      id={eventId(event)}
       style={{ '--lt-hue': kind.hue } as CSSProperties}
     >
       <span className="lt-dot" aria-hidden="true" />
@@ -59,8 +61,8 @@ function EventCard({ event, side }: { event: LifeEvent; side: 'left' | 'right' }
 }
 
 export function LifeTimeline({ events }: { events: LifeEvent[] }) {
-  const [filter, setFilter] = useState<LifeKind | 'all'>('all')
-  const [year, setYear] = useState(events[0]?.start.slice(0, 4) ?? '')
+  const [filter, setFilter] = useFilter<LifeKind | 'all'>('kind', 'all', ['all', ...Object.keys(lifeKinds)])
+  const [year, setYear] = useState(events.length ? period(events[0]) : '')
   const listRef = useRef<HTMLOListElement | null>(null)
 
   const visible = useMemo(
@@ -72,7 +74,7 @@ export function LifeTimeline({ events }: { events: LifeEvent[] }) {
   const groups = useMemo(() => {
     const byYear: Array<{ year: string; events: Array<{ event: LifeEvent; side: 'left' | 'right' }> }> = []
     visible.forEach((event, i) => {
-      const y = event.start.slice(0, 4)
+      const y = period(event)
       const item = { event, side: i % 2 === 0 ? ('left' as const) : ('right' as const) }
       const last = byYear[byYear.length - 1]
       if (last && last.year === y) last.events.push(item)
@@ -91,7 +93,7 @@ export function LifeTimeline({ events }: { events: LifeEvent[] }) {
         const y = (hit?.target as HTMLElement | undefined)?.dataset.year
         if (y) setYear(y)
       },
-      { rootMargin: '-45% 0px -45% 0px' },
+      { rootMargin: '-25% 0px -25% 0px' },
     )
     list.querySelectorAll('[data-year]').forEach((node) => observer.observe(node))
     return () => observer.disconnect()
@@ -99,6 +101,10 @@ export function LifeTimeline({ events }: { events: LifeEvent[] }) {
 
   return (
     <div className="lt-wrap">
+      <select aria-label="Timeline category" className="mobile-filter" value={filter} onChange={e => setFilter(e.target.value as LifeKind | 'all')}>
+        <option value="all">Everything</option>
+        {Object.entries(lifeKinds).map(([key, item]) => <option key={key} value={key}>{item.label}</option>)}
+      </select>
       <div className="lt-filters" role="group" aria-label="Filter the timeline">
         {(['all', ...Object.keys(lifeKinds)] as Array<LifeKind | 'all'>).map((key) => (
           <button

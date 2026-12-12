@@ -16,7 +16,6 @@ Programming/Robot Tips:
  * Always make sure to test your code before you put it on the robot. This will help you catch any bugs or errors before they cause any problems.
  * Make sure to comment your code so that you and other programmers can understand what the code is doing.
  * Have backup parts and code in case something goes wrong. I learned this lesson when my team realized our robot was driving slowly; after further investigation, we found out that the wheel tread was burned off. Luckily, we had a spare wheel and were able to replace it quickly.
-*Find Wheel IMage*
  * Re use code from previous years. This will save you time and effort when you are working on new projects. Furthermore, don't be afraid to use code from the internet! This will help you learn new things, and improve your programming skills.
 
 ********************************************************************************************************************

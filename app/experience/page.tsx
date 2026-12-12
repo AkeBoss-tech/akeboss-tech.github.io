@@ -1,6 +1,6 @@
 import { LifeTimeline } from '@/components/life-timeline'
 import { RevealTitle } from '@/components/reveal-title'
-import { lifeEvents } from '@/lib/life-timeline'
+import { lifeEvents, recentFirst } from '@/lib/life-timeline'
 import { absoluteUrl, buildBreadcrumbList, buildPageMetadata, siteName } from '@/lib/seo'
 
 export const metadata = buildPageMetadata({
@@ -19,7 +19,7 @@ export default function ExperiencePage() {
         '@type': 'ItemList',
         name: `${siteName} timeline`,
         url: absoluteUrl('/experience'),
-        itemListElement: lifeEvents.map((event, index) => ({
+        itemListElement: recentFirst.map((event, index) => ({
           '@type': 'ListItem',
           position: index + 1,
           name: `${event.when}: ${event.title}${event.role ? ` (${event.role})` : ''}`,
@@ -39,12 +39,12 @@ export default function ExperiencePage() {
       <header className="lt-header">
         <p className="pj-meta">
           <span>Timeline</span>
-          <span>{firstYear} → now</span>
+          <span>Now → {firstYear}</span>
           <span>{lifeEvents.length} moments</span>
         </p>
         <RevealTitle text="Experience" className="lt-title" />
       </header>
-      <LifeTimeline events={lifeEvents} />
+      <LifeTimeline events={recentFirst} />
     </div>
   )
 }

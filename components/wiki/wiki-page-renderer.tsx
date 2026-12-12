@@ -3,13 +3,14 @@ import Link from 'next/link'
 
 import { Markdown } from '@/components/markdown'
 import { KnowledgeCheck } from './knowledge-check'
+import { LessonLab } from './lesson-lab'
 import { WikiInteractive } from '@/components/wiki/wiki-interactive'
 
 import type { WikiPage } from '@/lib/wiki'
 
 function WikiTableView({ table }: { table: { columns: string[]; rows: string[][] } }) {
   return (
-    <div className="wiki-table-wrap">
+    <div className="wiki-table-wrap" tabIndex={0} role="region" aria-label={table.columns.join(", ")}>
       <table>
         <caption className="sr-only">Reference table for this concept</caption>
         <thead>
@@ -17,7 +18,7 @@ function WikiTableView({ table }: { table: { columns: string[]; rows: string[][]
         </thead>
         <tbody>
           {table.rows.map((row) => (
-            <tr key={row.join('|')}>{row.map((cell, index) => <td key={index}>{cell}</td>)}</tr>
+            <tr key={row.join('|')}>{row.map((cell, index) => <td key={index} data-column={table.columns[index]}>{cell}</td>)}</tr>
           ))}
         </tbody>
       </table>
@@ -28,7 +29,7 @@ function WikiTableView({ table }: { table: { columns: string[]; rows: string[][]
 export function WikiPageRenderer({ page, related, next }: { page: WikiPage; related: WikiPage[]; next?: WikiPage }) {
   const sectionLinks = [
     { id: 'checkpoint', label: 'Test your intuition' },
-    ...(page.lesson.demo ? [{ id: 'visual-model', label: 'Interactive model' }] : []),
+    { id: 'visual-model', label: 'Interactive model' },
     ...page.sections.map((section, index) => ({ id: `section-${index + 1}`, label: section.heading })),
     { id: 'common-pitfalls', label: 'Common pitfalls' },
   ]
@@ -56,11 +57,9 @@ export function WikiPageRenderer({ page, related, next }: { page: WikiPage; rela
 
         <div className="wiki-body">
           <KnowledgeCheck key={page.slug} lesson={page.lesson} />
-          {page.lesson.demo && (
-            <section id="visual-model" className="lesson-model" aria-label={page.artifact.title}>
-              <WikiInteractive type={page.artifact.type} />
-            </section>
-          )}
+          <section id="visual-model" className="lesson-model" aria-label="Interactive model">
+            {page.lesson.demo ? <WikiInteractive type={page.artifact.type} /> : <LessonLab key={page.slug} slug={page.slug} />}
+          </section>
 
           {page.contentBlocks?.some(block => block.type === 'latex' || block.type === 'markdown') ? (
             <section className="wiki-section wiki-freeform">

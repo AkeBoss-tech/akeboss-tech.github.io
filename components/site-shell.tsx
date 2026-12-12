@@ -8,6 +8,7 @@ import posthog from 'posthog-js'
 import { ContactIconLinks } from '@/components/contact-icon-links'
 import { GradientDescentBackground } from '@/components/gradient-descent-background'
 import { Spotlight } from '@/components/spotlight'
+import { QuickSearch } from './quick-search'
 import { Monogram, SiteIcon } from './site-icon'
 
 const nav = [
@@ -85,6 +86,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               </Link>
             ))}
           </nav>
+          <QuickSearch />
           <Link href="/resume" className="site-resume"
             aria-current={isActive(pathname, '/resume') ? 'page' : undefined}
             onClick={() => {
