@@ -3,6 +3,17 @@
   "slug": "slurm-training-jobs-hpc-clusters",
   "title": "SLURM Training Jobs on HPC Clusters",
   "subtitle": "An HPC training run combines a resource request, executable batch script, recorded environment, and durable outputs.",
+  "lesson": {
+    "question": "Why can requesting more GPUs delay a result?",
+    "idea": "A training job spends time waiting for resources and time running after allocation. More GPUs help only if the saved runtime outweighs any extra wait. Compare submission-to-finish time for the same workload.",
+    "prompt": "One GPU waits 10 minutes and runs for 60. Four wait 55 minutes and run for 20. Which finishes first?",
+    "choices": [
+      "Four GPUs",
+      "One GPU"
+    ],
+    "correct": 1,
+    "reason": "The totals are 70 and 75 minutes. The faster run finishes five minutes later. Queue times in this example are illustrative and vary with cluster load."
+  },
   "domain": "AI infrastructure",
   "difficulty": "Intermediate",
   "summary": "The SLM research project used Rutgers Amarel HPC and SLURM batch scripts to distribute training jobs across multiple nodes; the operational patterns here are general Slurm guidance, not a recovered project script.",

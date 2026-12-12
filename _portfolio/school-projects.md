@@ -1,29 +1,23 @@
 ---
 title: "High School Programming Projects"
-excerpt: "MSDS and Advanced Software Development Projects"
+excerpt: "A collection of high school projects exploring statistics, data collection, computer vision, and software development."
 image: "/images/portfolio/home.png"
 collection: portfolio
 date: 2023-04-15
 tags: [Web]
 rank: 10
 ---
-todo: add descriptions
 
-# MSDS
-## Final: Depth Estimation
-link to that project
+These are some of the projects I worked on in high school, from testing computer vision methods to collecting data for statistics assignments. They gave me room to try different kinds of programming and see how code could help answer a question.
 
-## Midterm: Amazon Books Case Study
-[Source Code](https://github.com/AkeBoss-tech/math-stat-midterm)
+## Statistics and data science
 
-## Recording Islands Data
-talk about the islands project
+- [Depth estimation case study](/projects/depth-estimation): a comparison of camera-based distance estimates and measured distances.
+- [Amazon books case study source](https://github.com/AkeBoss-tech/math-stat-midterm): code from our statistics midterm project.
+- [Recording Islands source](https://github.com/AkeBoss-tech/RecordIslands/): data-collection code for a class project.
+- [Happiness project source](https://github.com/AkeBoss-tech/RecordIslands/tree/happy): another data project in the same repository.
 
-creating a info scraper 
-https://github.com/AkeBoss-tech/RecordIslands/
+## Advanced Software Development
 
-another happiness project
-https://github.com/AkeBoss-tech/RecordIslands/tree/happy
-
-# ASD Projects
-https://github.com/AkeBoss-tech/ASD_Projects
+- [Class project archive](https://github.com/AkeBoss-tech/ASD_Projects): smaller programming assignments and experiments.
+- [Racing game case study](/projects/kenny-racing): our team’s 3D game built in Godot.

@@ -3,6 +3,17 @@
   "slug": "pathplanner-autonomous-routes",
   "title": "PathPlanner Autonomous Routes",
   "subtitle": "Autonomous routing combines preplanned paths, event markers, robot constraints, and live pathfinding.",
+  "lesson": {
+    "question": "Can two robots follow the same path at different times?",
+    "idea": "A path specifies geometry. A trajectory adds timing, including how speed changes along the way. A timed action can drift away from its intended location when the speed profile changes.",
+    "prompt": "A robot travels the same route at half its original constant speed. Where is it at the original finish time?",
+    "choices": [
+      "At the finish",
+      "Halfway along the route"
+    ],
+    "correct": 1,
+    "reason": "Distance traveled equals speed times time here. If an action belongs at a particular location, compare progress along the route when changing the timing."
+  },
   "domain": "Robotics",
   "difficulty": "Intermediate",
   "summary": "How preplanned routes, generated paths, pathfinding, events, pose, and mechanism state combine into a testable FRC autonomous routine.",

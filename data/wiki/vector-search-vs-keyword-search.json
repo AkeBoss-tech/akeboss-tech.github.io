@@ -3,6 +3,17 @@
   "slug": "vector-search-vs-keyword-search",
   "title": "Vector Search vs Keyword Search in Study Tools",
   "subtitle": "Keyword search finds exact words; vector search finds nearby meaning. Strong study systems usually need both.",
+  "lesson": {
+    "question": "Why can a perfect keyword match beat semantic search?",
+    "idea": "An exact phrase can identify a course code or formula that appears in several otherwise similar passages. A paraphrase poses the opposite problem. Combining rankings gives both kinds of evidence a chance to surface.",
+    "prompt": "A student remembers only “move downhill against the slope.” Which search is better equipped to find a passage titled Gradient Descent Update Rule with no shared words?",
+    "choices": [
+      "Exact phrase matching",
+      "Semantic similarity"
+    ],
+    "correct": 1,
+    "reason": "The concepts can be close even when the words differ. Try the reverse case with two nearly identical passages that differ by a single course number."
+  },
   "domain": "AI education",
   "difficulty": "Intermediate",
   "summary": "Lykke uses document embeddings, hybrid search, and reranking to retrieve course evidence before generating study artifacts.",

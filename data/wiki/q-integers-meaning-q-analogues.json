@@ -3,6 +3,18 @@
   "slug": "q-integers-meaning-q-analogues",
   "title": "q-Integers and the Meaning of q-Analogues",
   "subtitle": "A q-analogue recovers a classical object while using powers of q to record additional structure.",
+  "lesson": {
+    "question": "What information disappears when q becomes one?",
+    "idea": "A q-integer gives successive choices the weights 1, q, q² and so on. Setting q to one gives every choice the same weight. Keeping it symbolic preserves how much each position contributed.",
+    "prompt": "What does the fourth q-integer evaluate to at q = 2?",
+    "choices": [
+      "8",
+      "15"
+    ],
+    "correct": 1,
+    "reason": "Sum all four weights, 1 + 2 + 4 + 8. Eight is only the final term. Evaluating at one instead returns the ordinary count of four.",
+    "demo": true
+  },
   "domain": "Math",
   "difficulty": "Intermediate",
   "summary": "The DRP project introduces q-integers, q-factorials, Gaussian binomial coefficients, and their $q\\to1$ classical limits.",

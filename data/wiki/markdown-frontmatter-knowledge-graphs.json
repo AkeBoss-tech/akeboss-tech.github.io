@@ -3,6 +3,17 @@
   "slug": "markdown-frontmatter-knowledge-graphs",
   "title": "Markdown Frontmatter Knowledge Graphs",
   "subtitle": "Markdown becomes a lightweight knowledge graph when notes carry typed metadata and relationships with enforceable meaning.",
+  "lesson": {
+    "question": "How can a renamed note keep all its links?",
+    "idea": "A title helps people recognize a document. A stable identifier lets other records refer to it across title changes. The graph can then distinguish a rename from a new claim.",
+    "prompt": "A report cites a claim that gets a clearer title. Which field should stay the same?",
+    "choices": [
+      "The display title",
+      "The claim ID"
+    ],
+    "correct": 1,
+    "reason": "A stable ID keeps the link intact. If the meaning changes materially, record a revision so readers can recover what the report actually cited."
+  },
   "domain": "AI infrastructure",
   "difficulty": "Intermediate",
   "summary": "KRAIL reports markdown-frontmatter entities, edges, topic documents, search, think envelopes, and integrity artifacts in a repo-backed workspace.",

@@ -1,6 +1,6 @@
 ---
 title: "ASD Racing Game"
-excerpt: "A 3D racing game made with the Godot game engine!"
+excerpt: "A team-built 3D racing game made in Godot for our Advanced Software Development final project."
 image: "/images/portfolio/racing/grand.png"
 collection: portfolio
 date: 2023-06-02
@@ -19,7 +19,7 @@ Our final project for Advanced Software Development class. We created a 3D racin
 [Presentation](https://docs.google.com/presentation/d/1U9Ksf2WP5arYDL5eJhNH35Hg61g0uxxh1_g_wtGVEoU/edit?usp=sharing) - [Video Demo](https://www.youtube.com/watch?v=M-2rncM2iWg) - [Live Demo](https://akeboss-tech.github.io/ASD-final-project/)
 
 ## Reflection
-Making this racing game was very fun and a long-time goal of mine. I hope you have as much playing it as I did making it.
+Making this racing game was very fun and a long-time goal of mine. I hope you have as much fun playing it as I did making it.
 
 ## Demo Video
 <iframe src="https://www.youtube.com/embed/M-2rncM2iWg?si=wuQssXJMPTHFS2FG" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

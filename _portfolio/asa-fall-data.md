@@ -1,6 +1,6 @@
 ---
 title: "American Statistical Association Fall Data Challenge 2023"
-excerpt: "analysis of the Stack Overflow Developer Survey data for the Fall Data Challenge 2023"
+excerpt: "An analysis of developer survey responses to help a coding bootcamp choose which programming languages to teach."
 image: "/images/portfolio/asa-data/languages-vs-salary.png"
 collection: portfolio
 date: 2023-11-18

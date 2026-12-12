@@ -3,6 +3,17 @@
   "slug": "natural-language-reproducible-pandas-code",
   "title": "Natural Language to Reproducible Pandas Code",
   "subtitle": "A data agent becomes reviewable when a plain-language request leaves behind executable code, explicit assumptions, output data, and validation evidence.",
+  "lesson": {
+    "question": "What does “remove missing values” leave undecided?",
+    "idea": "A blank cell and an explicit negative answer carry different information. Before translating a request into pandas operations, specify which tokens count as missing and what should happen to unfamiliar values.",
+    "prompt": "A column contains Yes, no, 0 and a blank. The schema maps 0 to false. How many rows survive if only blanks are dropped?",
+    "choices": [
+      "Three",
+      "One"
+    ],
+    "correct": 0,
+    "reason": "Both no and 0 are valid responses. Filtering on truth would discard two real observations and inflate the apparent share of positive answers."
+  },
   "domain": "Data agents",
   "difficulty": "Intermediate",
   "summary": "The Data Cleaning Assistant reports a workflow that turns plain-English CSV cleaning requests into cleaned outputs and reusable pandas scripts.",

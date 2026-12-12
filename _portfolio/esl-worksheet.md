@@ -1,6 +1,6 @@
 ---
 title: "ESL Worksheet Generator"
-excerpt: "A Python App that generates basic English worksheets!"
+excerpt: "A tool that turns a passage of text into vocabulary, fill-in-the-blank, and sentence-ordering worksheets for English learners."
 image: "/images/portfolio/esl/home.png"
 collection: portfolio
 date: 2023-12-08

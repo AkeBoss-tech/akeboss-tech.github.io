@@ -32,18 +32,19 @@ export function buildLlmsIndex() {
   return [
     `# ${siteName}`,
     '',
-    '> Personal website and portfolio for Akash Dubey.',
+    '> Akash Dubey is a software and AI engineer studying Computer Science and Mathematics at Rutgers (expected May 2027). He builds Scarlet Sync (a Rutgers campus app) and Lykke (an AI study platform), interned in applied AI at New York Life in summer 2026, and does robotics planning and computational biology research.',
     '',
     `Canonical site: ${siteUrl}`,
     `Full machine-readable index: ${absoluteUrl('/llms-full.txt')}`,
     '',
     '## Main pages',
     bulletList([
-      `[Home](${absoluteUrl('/')}): Software engineering, AI systems, robotics, research, and product work.`,
+      `[Home](${absoluteUrl('/')}): Selected work (Scarlet Sync, New York Life applied AI, Lykke), research, quick facts, and contact.`,
       `[About](${absoluteUrl('/about')}): Background, interests, and current direction.`,
       `[Projects](${absoluteUrl('/projects')}): Portfolio projects across startups, AI, data, robotics, and software.`,
       `[Hosted sites](${absoluteUrl('/sites')}): Standalone research interfaces, data stories, playable demos, and learning tools.`,
       `[Writing](${absoluteUrl('/writing')}): Writing on programming, robotics, school, and reflection.`,
+      `[Timeline](${absoluteUrl('/experience')}): Dated record of school, work, research, leadership, and projects from 2016 to now.`,
       `[Story](${absoluteUrl('/story')}): Timeline showing how projects and interests connect over time.`,
       `[New York Life internship](${absoluteUrl('/experience/new-york-life')}): Applied AI engineering work built, demonstrated, and pilot-tested during a 2026 software engineering internship.`,
       `[Resume](${absoluteUrl('/resume')}): Recruiter-facing summary and PDF resume.`,
@@ -234,9 +235,13 @@ export function buildResumeLlmMarkdown() {
     '',
     '## Highlights',
     bulletList([
-      'Short summary of experience and focus areas',
+      'Rutgers Computer Science and Mathematics, anticipated May 2027.',
+      `Scarlet Sync: Rutgers course, schedule, and degree planning. ${absoluteUrl('/projects/scarlet-sync')}`,
+      `Lykke: course-grounded AI workflows and study tools. ${absoluteUrl('/projects/lykke')}`,
+      `New York Life: applied AI prototypes, knowledge workflows, and developer tools. ${absoluteUrl('/experience/new-york-life')}`,
       `PDF resume: ${absoluteUrl('/files/resume.pdf')}`,
-      'External profile link to LinkedIn',
+      'LinkedIn: https://www.linkedin.com/in/akash---dubey/',
+      'GitHub: https://github.com/AkeBoss-tech',
     ]),
   ].join('\n')
 }
@@ -246,6 +251,8 @@ export function buildContactLlmMarkdown() {
     '# Contact',
     '',
     'Contact page for internships, research, product work, collaborations, and general outreach.',
+    '',
+    'Employers, recruiters, researchers, and fellow builders are welcome to discuss engineering opportunities, research questions, projects, and feedback.',
     '',
     '## Contact methods',
     bulletList([

@@ -1,0 +1,102 @@
+.page {
+  --ink: #122639;
+  --accent: #f05222;
+  --line: #14273738;
+  color: var(--ink);
+  background: #fcf8ef;
+  font: 500 16px/1.5 var(--font-plex-sans), sans-serif;
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+  color-scheme: light;
+}
+.wrap {width:min(86%,1320px); margin:auto}
+.scene {
+  position:relative;
+  isolation:isolate;
+  background: #fff0dd;
+  min-height: max(590px,44vw);
+  border-bottom:1px solid var(--line);
+}
+.scene::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url(/prints/hudson.webp) right bottom / 95% auto no-repeat;
+  mask-image:linear-gradient(to right, transparent 8%, #0003 32%, #000 53%), linear-gradient(to top,#000 32vw, transparent 36.4vw);
+  mask-composite:intersect;
+  z-index:-1;
+}
+.page header, .page footer,.heading,.article,.grid h3 {
+  display:flex;align-items:center;justify-content:space-between;
+}
+.page header {height:clamp(84px,6.6vw,108px); border-bottom:1px solid var(--line)}
+.page nav {display:flex;gap:clamp(28px,3vw,55px);position:absolute;left:50%;transform:translateX(-50%)}
+.page nav a {position:relative}
+.page nav a[aria-current]::after {content:"";position:absolute;background:var(--accent);height:2px;bottom:-5px;inset-inline:0}
+.page a {color:inherit;transition:color .2s}
+.page a:hover {color:#bd3a10}
+.page .mark {font:bold 40px/1 'Times New Roman',serif;letter-spacing:-.115em}
+.mark span,.page h1 span,.role svg {color:var(--accent)}
+.page .resume,.actions a,.heading a,.page footer a:not(.mark) {display:inline-flex;align-items:center;gap:9px}
+.page .resume {border:1px solid;border-radius:30px;padding:9px 19px;font-size:15px}
+.scene section {padding-block:clamp(56px,5.6vw,100px) 95px}
+.role {display:flex;align-items:center;gap:12px;font:700 clamp(14px,1.12vw,19px)/1 var(--font-inconsolata),monospace;letter-spacing:.13em;text-transform:uppercase}
+.page :is(h1,h2,h3) {font-family:var(--font-display-serif),'Times New Roman',serif;font-weight:400;letter-spacing:-.045em;line-height:1.04}
+.page h1 {font-size:clamp(96px,9.3vw,148px);margin:14px 0 18px}
+.page p {font-weight:400}
+.scene p {font-size:clamp(18px,1.43vw,23px);line-height:1.52;width:min(36vw,495px)}
+.actions {display:flex;align-items:center;gap:22px;margin-top:32px}
+.actions a:first-child {background:var(--ink);color:white;border-radius:40px;padding:14px 24px;margin-right:6px;gap:16px;transition:background .2s}
+.actions a:first-child:hover {background:#b8380e}
+.actions a:not(:first-child) svg {width:23px;height:23px}
+.heading {margin:clamp(44px,4vw,72px) 0 28px;align-items:baseline}
+.page h2 {font-size:clamp(48px,4.1vw,72px)}
+.heading a {gap:12px}
+.grid {display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}
+.cover {border-radius:12px;overflow:hidden;aspect-ratio:1.82}
+.cover div {width:100%;height:100%;background:url(/prints/work.webp) no-repeat;background-size:auto 306%;transition:transform .45s}
+@media (prefers-reduced-motion:no-preference) {
+  .grid a:hover .cover div {transform:scale(1.045)}
+}
+.page h3 {margin:20px 0 8px;font-size:36px}
+.grid p {color:#41505a;max-width:38ch}
+.article {border-top:1px solid var(--line);padding:22px 0;font-size:21px}
+.article svg {flex:none}
+.page footer {margin-top:70px;border-top:1px solid var(--line);padding:36px 0;gap:32px}
+.page footer .mark {margin-right:auto}
+@media(max-width:1050px){
+  .scene p {width:42vw}
+  .scene::before {background-size:100% auto; mask-image:linear-gradient(to right,transparent 35%,black 61%),linear-gradient(to top,black 33vw,transparent 38.3vw)}
+  .scene section {padding-bottom:70px}
+  .actions {gap:16px}
+}
+@media(max-width:800px){
+  .scene::before {background-size:150% auto;mask-image:linear-gradient(to top,#000 0 calc(56vw - 20px), transparent 58vw)}
+  .scene section {padding:44px 0 58vw}
+  .scene p {width:min(100%,475px)}
+  .page h1 {font-size:min(16.5vw,110px)}
+  .grid {grid-template-columns:1fr;gap:36px}
+  .grid p {max-width:none}
+  .page header {height:76px}
+  .page nav {gap:20px}
+}
+@media(max-width:620px){
+  .wrap {width:89%}
+  .page header {flex-wrap:wrap;height:auto;padding:16px 0 15px;row-gap:14px}
+  .page nav {order:3;position:static;transform:none;width:100%;justify-content:space-between;font-size:15px}
+  .page .mark {font-size:34px}
+  .page .resume {padding:6px 14px;font-size:14px}
+  .role {font-size:13px;gap:9px}
+  .page h1 {font-size:17.6vw;margin:12px 0}
+  .scene p {font-size:17px}
+  .actions {margin-top:22px;gap:5vw}
+  .actions a:first-child {padding:12px 17px;gap:8px;font-size:15px;margin:0}
+  .scene::before {background-size:173% auto;mask-image:linear-gradient(to top,black 59vw, transparent 66vw)}
+  .scene section {padding:36px 0 66vw}
+  .heading {margin:34px 0 18px}
+  .page h2 {font-size:10vw}
+  .heading a,.page footer {font-size:14px;gap:6px}
+  .page footer {gap:12px;flex-wrap:wrap}
+  .article {font-size:18px}
+}

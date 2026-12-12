@@ -1,12 +1,15 @@
 ---
 title: "Crazy All-in One AI Assistant"
-excerpt: "A comprehensive AI assistant with specialized agents, advanced memory systems, and seamless Google services integration"
+excerpt: "An experimental AI assistant combining specialized tools and saved context to help with tasks across connected services."
 image: "/images/portfolio/personal-assistant/hero.png"
 collection: portfolio
 date: 2025-07-10
 tags: [AI]
 rank: 5
 ---
+
+For example, a request involving a calendar and a document may need different tools and some shared context. This project explores how an assistant could coordinate those steps while retaining useful information between conversations.
+
 
 <img src='/images/portfolio/personal-assistant/hero.png' width='100%' align='center'>
 

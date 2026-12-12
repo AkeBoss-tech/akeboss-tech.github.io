@@ -3,6 +3,17 @@
   "slug": "velocity-pid-intake-shooter-wheels",
   "title": "Velocity PID for Intake and Shooter Wheels",
   "subtitle": "Velocity control is about holding speed under load, not merely sending a motor percentage.",
+  "lesson": {
+    "question": "Why can a wheel need power at zero speed error?",
+    "idea": "A wheel running at its target speed still loses energy to friction. Feedforward estimates the steady command required to maintain speed. Feedback then corrects the difference between requested and measured speed.",
+    "prompt": "At a constant nonzero target, measured speed equals the target. Which term can still supply a steady command?",
+    "choices": [
+      "A purely proportional error term",
+      "Velocity feedforward"
+    ],
+    "correct": 1,
+    "reason": "Proportional output is gain times zero. A speed-based feedforward term can stay nonzero because the target speed itself remains nonzero."
+  },
   "domain": "Controls",
   "difficulty": "Intermediate",
   "summary": "A practical guide to velocity feedback, feedforward, readiness checks, and disturbance recovery for FRC rollers and flywheels.",

@@ -3,6 +3,18 @@
   "slug": "fred-bls-api-time-series-plotting",
   "title": "FRED and BLS API Time-Series Plotting",
   "subtitle": "Economic plotting is a data-contract problem before it is a charting problem: identity, frequency, units, adjustment, missingness, and revision status determine the claim.",
+  "lesson": {
+    "question": "Which series grew faster when their units differ?",
+    "idea": "Rebasing divides each observation by its own starting value and multiplies by 100. Both lines start together, so the next point compares proportional change. The original levels are still needed to discuss scale.",
+    "prompt": "Series A rises from 200 to 210. B rises from 50 to 55. Which finishes higher after rebasing?",
+    "choices": [
+      "Series B",
+      "Series A"
+    ],
+    "correct": 0,
+    "reason": "A ends at 105 and B at 110. A gained more units while B grew twice as fast in percentage terms. Check that the base month is valid for both.",
+    "demo": true
+  },
   "domain": "Economics",
   "difficulty": "Intermediate",
   "summary": "The Economic Series Plotter fetches FRED and BLS data and turns it into consistently formatted charts for FED Challenge analysis.",

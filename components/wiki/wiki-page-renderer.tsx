@@ -1,10 +1,11 @@
+import { SiteIcon } from '@/components/site-icon'
 import Link from 'next/link'
 
 import { Markdown } from '@/components/markdown'
-import { WikiGeneratedFigure } from '@/components/wiki/wiki-generated-figure'
+import { KnowledgeCheck } from './knowledge-check'
 import { WikiInteractive } from '@/components/wiki/wiki-interactive'
-import { WikiVisualExperience } from '@/components/wiki/wiki-visual-experience'
-import type { WikiContentBlock, WikiPage } from '@/lib/wiki'
+
+import type { WikiPage } from '@/lib/wiki'
 
 function WikiTableView({ table }: { table: { columns: string[]; rows: string[][] } }) {
   return (
@@ -16,7 +17,7 @@ function WikiTableView({ table }: { table: { columns: string[]; rows: string[][]
         </thead>
         <tbody>
           {table.rows.map((row) => (
-            <tr key={row.join('|')}>{row.map((cell) => <td key={cell}>{cell}</td>)}</tr>
+            <tr key={row.join('|')}>{row.map((cell, index) => <td key={index}>{cell}</td>)}</tr>
           ))}
         </tbody>
       </table>
@@ -24,143 +25,128 @@ function WikiTableView({ table }: { table: { columns: string[]; rows: string[][]
   )
 }
 
-function WikiContentBlockView({ block, page }: { block: WikiContentBlock; page: WikiPage }) {
-  if (block.type === 'heading') {
-    const level = block.level ?? 2
-    if (level === 4) return <h4 className="wiki-rich-heading">{block.text}</h4>
-    if (level === 3) return <h3 className="wiki-rich-heading">{block.text}</h3>
-    return <h2 className="wiki-rich-heading">{block.text}</h2>
-  }
-  if (block.type === 'paragraph') return <p>{block.text}</p>
-  if (block.type === 'markdown' || block.type === 'latex') return <Markdown content={block.content} className="wiki-freeform-markdown" />
-  if (block.type === 'html') return <div className="wiki-custom-html" dangerouslySetInnerHTML={{ __html: block.content }} />
-  if (block.type === 'callout') {
-    return (
-      <blockquote>
-        {block.title ? <strong>{block.title}</strong> : null}
-        <span>{block.body}</span>
-      </blockquote>
-    )
-  }
-  if (block.type === 'table') return <WikiTableView table={block.table} />
-  return <WikiInteractive type={page.artifact.type} />
-}
-
-export function WikiPageRenderer({ page, related }: { page: WikiPage; related: WikiPage[] }) {
+export function WikiPageRenderer({ page, related, next }: { page: WikiPage; related: WikiPage[]; next?: WikiPage }) {
   const sectionLinks = [
-    { id: 'visual-model', label: 'Interactive model' },
+    { id: 'checkpoint', label: 'Test your intuition' },
+    ...(page.lesson.demo ? [{ id: 'visual-model', label: 'Interactive model' }] : []),
     ...page.sections.map((section, index) => ({ id: `section-${index + 1}`, label: section.heading })),
     { id: 'common-pitfalls', label: 'Common pitfalls' },
   ]
 
   return (
     <article className="wiki-article">
+      <div className="wiki-progress" aria-hidden="true" />
       <header className="wiki-header">
+        <Link href="/wiki" className="wiki-back"><SiteIcon name="back" /> Wiki</Link>
         <div className="wiki-kicker">
-          <span>{page.domain}</span>
+          <span>{page.title}</span>
           <span>{page.difficulty}</span>
         </div>
-        <h1>{page.title}</h1>
-        <p>{page.subtitle}</p>
-        <div className="wiki-tags">
-          {page.tags.map((tag) => <span key={tag}>{tag}</span>)}
-        </div>
+        <h1>{page.lesson.question}</h1>
+        <p className="wiki-lede">{page.lesson.idea}</p>
       </header>
 
-      {page.visualExperience ? <WikiVisualExperience experience={page.visualExperience} /> : <WikiGeneratedFigure page={page} />}
+      <div className="wiki-layout">
+        <nav className="wiki-toc" aria-label="On this page">
+          <strong>On this page</strong>
+          <ol>
+            {sectionLinks.map((item) => <li key={item.id}><a href={`#${item.id}`}>{item.label}</a></li>)}
+          </ol>
+        </nav>
 
-      <nav className="wiki-toc" aria-label="On this page">
-        <strong>On this page</strong>
-        <ol>
-          {sectionLinks.map((item) => <li key={item.id}><a href={`#${item.id}`}>{item.label}</a></li>)}
-        </ol>
-      </nav>
+        <div className="wiki-body">
+          <KnowledgeCheck key={page.slug} lesson={page.lesson} />
+          {page.lesson.demo && (
+            <section id="visual-model" className="lesson-model" aria-label={page.artifact.title}>
+              <WikiInteractive type={page.artifact.type} />
+            </section>
+          )}
 
-      <section className="wiki-artifact" id="visual-model">
-        <div>
-          <p className="eyebrow">Interactive model</p>
-          <h2>{page.artifact.title}</h2>
-          <p>{page.artifact.description}</p>
-          <p className="wiki-model-note">Live HTML simulation · adjust the controls and watch the computed output respond.</p>
-        </div>
-        <WikiInteractive type={page.artifact.type} />
-      </section>
+          {page.contentBlocks?.some(block => block.type === 'latex' || block.type === 'markdown') ? (
+            <section className="wiki-section wiki-freeform">
+              {page.contentBlocks.filter(block => block.type === 'latex' || block.type === 'markdown').map((block, index) => (
+                'content' in block && <Markdown key={index} content={block.content} className="wiki-freeform-markdown" />
+              ))}
+            </section>
+          ) : null}
 
-      <section className="wiki-source-box">
-        <div>
-          <p className="eyebrow">Site connection</p>
-          <p>{page.summary}</p>
-          {page.sourceStatus ? (
-            <p className="wiki-source-status"><strong>{page.sourceStatus.label}:</strong> {page.sourceStatus.note}</p>
+          {page.sections.map((section, index) => (
+            <section key={section.heading} className="wiki-section reveal" id={`section-${index + 1}`}>
+              <h2>{section.heading.replace(/^Worked Example: /, 'Worked example · ')}</h2>
+              {section.body.map((paragraph) => /[$`]/.test(paragraph) ? <Markdown key={paragraph} content={paragraph} /> : <p key={paragraph}>{paragraph}</p>)}
+              {section.callout ? <blockquote>{section.callout}</blockquote> : null}
+              {section.table ? <WikiTableView table={section.table} /> : null}
+            </section>
+          ))}
+
+          <section className="wiki-section wiki-pitfalls" id="common-pitfalls">
+            <h2>Common pitfalls</h2>
+            <ul className="wiki-list">
+              {page.pitfalls.map((pitfall) => <li key={pitfall}>{pitfall}</li>)}
+            </ul>
+          </section>
+
+          <section className="wiki-source-box">
+            <div>
+              <p className="eyebrow">Where this shows up</p>
+              <Markdown content={page.summary} />
+              {page.sourceStatus ? (
+                <p className="wiki-source-status"><strong>{page.sourceStatus.label}:</strong> {page.sourceStatus.note}</p>
+              ) : null}
+            </div>
+            <div className="wiki-source-links">
+              {page.sourceLinks.map((source) => (
+                <Link key={source.href} href={source.href}>{source.label} <SiteIcon name="arrow" /></Link>
+              ))}
+            </div>
+          </section>
+
+          <section className="wiki-section">
+            <h2>Further reading</h2>
+            <div className="wiki-source-grid">
+              {page.externalSources.map((source) => (
+                <a key={source.href} href={source.href} target="_blank" rel="noreferrer">{source.label} <SiteIcon name="external" /></a>
+              ))}
+            </div>
+            {page.sourceFiles.length ? (
+              <details className="wiki-provenance">
+                <summary>Repository sources ({page.sourceFiles.length})</summary>
+                <ul>
+                  {page.sourceFiles.map((sourceFile) => (
+                    <li key={sourceFile}>
+                      <a href={`https://github.com/AkeBoss-tech/akeboss-tech.github.io/blob/master/${sourceFile}`} target="_blank" rel="noreferrer">
+                        <code>{sourceFile}</code>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : null}
+          </section>
+
+          {next && !related.length ? (
+            <Link href={`/wiki/${next.slug}`} className="wiki-next reveal" data-spotlight>
+              <span className="wiki-next-label">Next explainer <SiteIcon name="arrow" /></span>
+              <strong>{next.title}</strong>
+              <em>{next.subtitle}</em>
+            </Link>
+          ) : null}
+
+          {related.length > 0 ? (
+            <section className="wiki-section">
+              <h2>Related</h2>
+              <div className="wiki-related-grid">
+                {related.map((item) => (
+                  <Link key={item.slug} href={`/wiki/${item.slug}`} data-spotlight>
+                    <span>{item.domain}</span>
+                    <strong>{item.lesson.question}</strong>
+                  </Link>
+                ))}
+              </div>
+            </section>
           ) : null}
         </div>
-        <div className="wiki-source-links">
-          {page.sourceLinks.map((source) => (
-            <Link key={source.href} href={source.href}>{source.label}</Link>
-          ))}
-        </div>
-      </section>
-
-      <aside className="wiki-provenance" aria-label="Source provenance">
-        <strong>Grounded in repository sources</strong>
-        <p>These local files supplied the project-specific context. Further-reading links support the broader concepts.</p>
-        <ul>
-          {page.sourceFiles.map((sourceFile) => (
-            <li key={sourceFile}>
-              <a href={`https://github.com/AkeBoss-tech/akeboss-tech.github.io/blob/master/${sourceFile}`} target="_blank" rel="noreferrer">
-                <code>{sourceFile}</code>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </aside>
-
-      {page.contentBlocks?.length ? (
-        <section className="wiki-section wiki-freeform">
-          {page.contentBlocks.map((block, index) => (
-            <WikiContentBlockView key={`${block.type}-${index}`} block={block} page={page} />
-          ))}
-        </section>
-      ) : null}
-
-      {page.sections.map((section, index) => (
-        <section key={section.heading} className="wiki-section" id={`section-${index + 1}`}>
-          <h2>{section.heading}</h2>
-          {section.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          {section.callout ? <blockquote>{section.callout}</blockquote> : null}
-          {section.table ? <WikiTableView table={section.table} /> : null}
-        </section>
-      ))}
-
-      <section className="wiki-section" id="common-pitfalls">
-        <h2>Common Pitfalls</h2>
-        <ul className="wiki-list">
-          {page.pitfalls.map((pitfall) => <li key={pitfall}>{pitfall}</li>)}
-        </ul>
-      </section>
-
-      <section className="wiki-section">
-        <h2>Sources and Further Reading</h2>
-        <div className="wiki-source-grid">
-          {page.externalSources.map((source) => (
-            <a key={source.href} href={source.href} target="_blank" rel="noreferrer">{source.label}</a>
-          ))}
-        </div>
-      </section>
-
-      {related.length > 0 ? (
-        <section className="wiki-section">
-          <h2>Related Explainers</h2>
-          <div className="wiki-related-grid">
-            {related.map((item) => (
-              <Link key={item.slug} href={`/wiki/${item.slug}`}>
-                <span>{item.domain}</span>
-                <strong>{item.title}</strong>
-              </Link>
-            ))}
-          </div>
-        </section>
-      ) : null}
+      </div>
     </article>
   )
 }

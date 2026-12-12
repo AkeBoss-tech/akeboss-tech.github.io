@@ -1,12 +1,43 @@
+import { SiteIcon } from '@/components/site-icon'
 import { LlmMarkdown } from '@/components/llm-markdown'
 import { ResponsiveImage } from '@/components/responsive-image'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { ViewTransition } from 'react'
 import { Markdown } from '@/components/markdown'
+import { ScarletSyncMedia } from '@/components/scarlet-sync-media'
+import { RevealTitle } from '@/components/reveal-title'
 import { getProject, getProjects } from '@/lib/content'
+import type { Project } from '@/lib/content'
 import { buildProjectLlmMarkdown } from '@/lib/llm'
+import { getNextProject, getProjectExplainers, getRelatedProjects, headingId, projectHue } from '@/lib/project-relations'
 import { absoluteUrl, buildBreadcrumbList, buildPageMetadata, siteName } from '@/lib/seo'
+
+function formatYear(date: string) {
+  const time = Date.parse(date)
+  return Number.isNaN(time) ? '' : String(new Date(time).getUTCFullYear())
+}
+
+function ProjectTile({ project }: { project: Project }) {
+  return (
+    <Link href={`/projects/${project.slug}`} className="pj-tile reveal" data-spotlight style={{ '--pj-hue': projectHue(project.slug) } as React.CSSProperties}>
+      {project.image ? (
+        <span className="pj-tile-media">
+          <ViewTransition name={`project-cover-${project.slug}`}>
+            <ResponsiveImage src={project.image} alt="" sizes="(max-width: 768px) 92vw, 26rem" />
+          </ViewTransition>
+        </span>
+      ) : null}
+      <span className="pj-tile-body">
+        <span className="pj-tile-tags">{project.tags.slice(0, 2).join(' · ')}</span>
+        <span className="pj-tile-title">{project.title}</span>
+        <span className="pj-tile-excerpt">{project.excerpt}</span>
+      </span>
+      <SiteIcon name="diagonal" size={21} />
+    </Link>
+  )
+}
 
 export function generateStaticParams() {
   return getProjects().map((project) => ({ slug: project.slug }))
@@ -64,55 +95,128 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     ],
   }
 
+  const projects = getProjects()
+  const next = getNextProject(projects, project.slug)
+  const related = getRelatedProjects(projects, project, next ? [next.slug] : [])
+  const explainers = getProjectExplainers(project.slug)
+  const liveLink = project.links.find((link) => !/github\.com/i.test(link.url))
+  const sourceLink = project.links.find((link) => /github\.com/i.test(link.url))
+  const year = formatYear(project.date)
+  const toc = project.sections.map((section) => ({ id: headingId(section.title), title: section.title.replace(/[*_`]/g, '') }))
+
+  if (slug === 'scarlet-sync') toc.push({ id: 'behind-the-build', title: 'Behind the build' })
+
   return (
-    <div className="container-wide py-10 sm:py-14">
+    <div className="pj" style={{ '--pj-hue': projectHue(project.slug) } as React.CSSProperties}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <LlmMarkdown content={llmMarkdown} />
-      <section className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
-        <div className="max-w-3xl">
-          <Link href="/projects" className="eyebrow inline-flex items-center gap-2 text-text-soft hover:text-text">
-            ← Back to projects
-          </Link>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <span key={tag} className="tag">
-                {tag}
-              </span>
-            ))}
-          </div>
-          <h1 className="mt-6 text-5xl text-text sm:text-7xl">{project.title}</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-text-muted">{project.excerpt}</p>
+      <div className="wiki-progress" aria-hidden="true" />
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            {project.links.map((link) => (
-              <a
-                key={link.url}
-                href={link.url}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-white/12 bg-white/[0.04] px-5 py-3 text-sm text-text-muted hover:border-white/25 hover:text-text"
-              >
-                {link.label}
+      <div className="case-intro container-wide">
+      <header className="pj-hero">
+        <Link href="/projects" className="pj-back"><SiteIcon name="back" /> All projects</Link>
+        <p className="pj-meta">
+          {[year, ...project.tags.slice(0, 3), project.reading].filter(Boolean).map((item) => <span key={item}>{item}</span>)}
+        </p>
+        <RevealTitle text={project.title} className="pj-title" />
+        {project.excerpt ? <p className="pj-lede">{project.excerpt}</p> : null}
+        {liveLink || sourceLink ? (
+          <div className="pj-actions">
+            {liveLink ? (
+              <a href={liveLink.url} target="_blank" rel="noreferrer" className="pj-btn pj-btn-primary">
+                {/^check it out|^here$|^link$/i.test(liveLink.label) ? 'Open the project' : liveLink.label} <SiteIcon name="external" />
               </a>
-            ))}
+            ) : null}
+            {sourceLink ? (
+              <a href={sourceLink.url} target="_blank" rel="noreferrer" className="pj-btn">
+                Source code <SiteIcon name="external" />
+              </a>
+            ) : null}
           </div>
+        ) : null}
+      </header>
 
+      {project.image && !project.content.includes(project.image) ? (
+      <figure className="pj-cover">
+        <a className="full-figure" href={project.image} title="Open full-size image">
+        <div className={`pj-cover-frame ${slug === 'scarlet-sync' ? 'pj-cover-interface' : ''}`}>
+          <ViewTransition name={`project-cover-${project.slug}`}>
+            <ResponsiveImage
+              src={project.image}
+              alt={`${project.title} cover`}
+              sizes="(max-width: 1024px) 94vw, 36rem"
+              loading="eager"
+              fetchPriority="high"
+            />
+          </ViewTransition>
         </div>
+        </a>
+      </figure>
+      ) : null}
+      </div>
 
-        <div className="panel-soft aspect-video overflow-hidden rounded-[32px] bg-black">
-          <ResponsiveImage
-            src={project.image || '/images/portfolio/home.png'}
-            alt={project.title}
-            className="h-full w-full object-contain"
-            sizes="(max-width: 1024px) 92vw, 42rem"
-            loading="eager"
-          />
-        </div>
+      <div className={`pj-layout container-wide ${toc.length > 1 ? '' : 'pj-layout-solo'}`}>
+        {toc.length > 1 ? (
+          <nav className="pj-toc" aria-label="On this page">
+            <strong>On this page</strong>
+            <ol>
+              {toc.map((item) => <li key={item.id}><a href={`#${item.id}`}>{item.title}</a></li>)}
+            </ol>
+          </nav>
+        ) : null}
+        <article className="pj-body">
+          <Markdown content={project.content} className="project-prose pj-prose" />
+          {slug === 'scarlet-sync' ? <ScarletSyncMedia /> : null}
+        </article>
+      </div>
+
+      <section className="pj-more container-wide" aria-label="Keep exploring">
+        {next ? (
+          <Link href={`/projects/${next.slug}`} className="pj-next reveal" data-spotlight style={{ '--pj-hue': projectHue(next.slug) } as React.CSSProperties}>
+            <span className="pj-next-copy">
+              <span className="pj-next-label">Next project <SiteIcon name="arrow" /></span>
+              <span className="pj-next-title">{next.title}</span>
+              <span className="pj-next-excerpt">{next.excerpt}</span>
+            </span>
+            {next.image ? (
+              <span className="pj-next-media">
+                <ViewTransition name={`project-cover-${next.slug}`}>
+                  <ResponsiveImage src={next.image} alt="" sizes="(max-width: 768px) 92vw, 34rem" />
+                </ViewTransition>
+              </span>
+            ) : null}
+          </Link>
+        ) : null}
+
+        {related.length ? (
+          <div className="pj-related">
+            <h2>Related projects</h2>
+            <div className="pj-related-grid">
+              {related.map((item) => <ProjectTile key={item.slug} project={item} />)}
+            </div>
+          </div>
+        ) : null}
+
+        {explainers.length ? (
+          <div className="pj-related">
+            <h2>How it works</h2>
+            <p className="pj-related-sub">Interactive explainers for ideas behind this project.</p>
+            <div className="pj-explainers">
+              {explainers.map((page) => (
+                <Link key={page.slug} href={`/wiki/${page.slug}`} className="pj-explainer reveal" data-spotlight>
+                  <span>{page.domain}</span>
+                  <strong>{page.lesson.question}</strong>
+                  <em>{page.title}</em>
+                </Link>
+              ))}
+            </div>
+          </div>
+        ) : null}
+
+        <p className="pj-all">
+          <Link href="/projects">Browse all {projects.length} projects <SiteIcon name="arrow" /></Link>
+        </p>
       </section>
-
-      <article className="project-glass-panel mt-12 rounded-[32px] px-6 py-7 sm:px-10 sm:py-10 lg:px-14">
-        <Markdown content={project.content} className="project-prose" />
-      </article>
     </div>
   )
 }

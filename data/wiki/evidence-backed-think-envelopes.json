@@ -3,6 +3,17 @@
   "slug": "evidence-backed-think-envelopes",
   "title": "Evidence-Backed Think Envelopes",
   "subtitle": "A think envelope turns an agent answer into a reviewable object with citations, gaps, conflicts, and next actions.",
+  "lesson": {
+    "question": "Can a claim have a citation and still be unsupported?",
+    "idea": "A source can document one successful run while a recommendation quietly extends it to every workload. A useful evidence record lets a reader recover the exact test, its scope and what remains unknown.",
+    "prompt": "A search change helps on one course. What conclusion does that result support?",
+    "choices": [
+      "It should become the default for every course",
+      "It helped on the evaluated course"
+    ],
+    "correct": 1,
+    "reason": "The evaluation covers one population. To justify a broader default, compare courses with different vocabularies and report where the change loses."
+  },
   "domain": "AI infrastructure",
   "difficulty": "Intermediate",
   "summary": "KRAIL describes think envelopes that preserve the answer, its evidence, unresolved gaps and conflicts, and the next verification actions.",

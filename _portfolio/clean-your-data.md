@@ -1,6 +1,6 @@
 ---
 title: "Data Cleaning Assistant"
-excerpt: "An AI agent that takes a CSV and plain-English instructions and returns cleaned data plus the Python code that did it"
+excerpt: "A tool that turns plain-English requests into cleaned spreadsheets and reusable Python code."
 image: "/images/portfolio/clean-your-data/graph.png"
 collection: portfolio
 date: 2025-11-08

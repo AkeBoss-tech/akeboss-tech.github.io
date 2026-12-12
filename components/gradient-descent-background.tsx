@@ -10,8 +10,8 @@ function prefersReducedMotion() {
 export function GradientDescentBackground({ className }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const containerRef = useRef<HTMLDivElement | null>(null)
-  const { resolvedTheme } = useTheme()
-  const currentTheme = resolvedTheme === 'light' ? 'light' : 'dark'
+  const { forcedTheme, resolvedTheme } = useTheme()
+  const currentTheme = (forcedTheme ?? resolvedTheme) === 'light' ? 'light' : 'dark'
 
   useEffect(() => {
     const canvas = canvasRef.current

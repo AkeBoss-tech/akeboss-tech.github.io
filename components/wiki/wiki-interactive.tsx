@@ -75,7 +75,7 @@ function RagRetrievalDemo() {
   }
 
   return (
-    <DemoShell title="Hybrid retrieval turns a vague study question into ranked evidence">
+    <DemoShell title="Compare keyword overlap with an expanded vocabulary">
       <label className="wiki-label">
         Query
         <input value={query} onChange={(event) => setQuery(event.target.value)} className="wiki-input" />
@@ -92,7 +92,7 @@ function RagRetrievalDemo() {
             <div key={chunk.title} className="wiki-rank-row">
               <div>
                 <strong>{chunk.title}</strong>
-                <span>lexical {chunk.keyword.toFixed(2)} / expanded meaning {chunk.vector.toFixed(2)}</span>
+                <span>lexical {chunk.keyword.toFixed(2)} / extra vocabulary {chunk.vector.toFixed(2)}</span>
               </div>
               <div className="wiki-meter" aria-label={`Hybrid score ${chunk.score.toFixed(2)}`}>
                 <span style={{ width: `${chunk.score * 100}%` }} />
@@ -196,7 +196,7 @@ function AStarDemo() {
   const pathLength = cells.filter((cell) => cell.path).length
 
   return (
-    <DemoShell title="A* expands likely paths first instead of flooding the whole grid">
+    <DemoShell title="Compare expansion counts and route length">
       <div className="wiki-segmented">
         <button onClick={() => setHeuristic('manhattan')} aria-pressed={heuristic === 'manhattan'} className={heuristic === 'manhattan' ? 'active' : ''}>Manhattan</button>
         <button onClick={() => setHeuristic('euclidean')} aria-pressed={heuristic === 'euclidean'} className={heuristic === 'euclidean' ? 'active' : ''}>Euclidean</button>
@@ -214,16 +214,15 @@ function AStarDemo() {
 function SwerveDemo() {
   const [strafe, setStrafe] = useState(40)
   const [rotate, setRotate] = useState(20)
-  const modules = [
-    { x: 28, y: 28, sx: strafe - rotate, sy: -20 - rotate },
-    { x: 72, y: 28, sx: strafe + rotate, sy: -20 + rotate },
-    { x: 28, y: 72, sx: strafe - rotate, sy: 20 + rotate },
-    { x: 72, y: 72, sx: strafe + rotate, sy: 20 - rotate },
-  ]
+  const modules = [28, 72].flatMap(y => [28, 72].map(x => ({
+    x, y,
+    sx: strafe - rotate * (y - 50) / 22,
+    sy: -20 + rotate * (x - 50) / 22,
+  })))
   return (
     <DemoShell title="Each module receives its own speed and wheel angle">
-      <label className="wiki-label">Strafe<input type="range" min="-60" max="60" value={strafe} onChange={(e) => setStrafe(Number(e.target.value))} className="wiki-range" /></label>
-      <label className="wiki-label">Rotate<input type="range" min="-60" max="60" value={rotate} onChange={(e) => setRotate(Number(e.target.value))} className="wiki-range" /></label>
+      <label className="wiki-label">Strafe · {strafe}<input type="range" min="-60" max="60" value={strafe} onChange={(e) => setStrafe(Number(e.target.value))} className="wiki-range" /></label>
+      <label className="wiki-label">Rotate · {rotate}<input type="range" min="-60" max="60" value={rotate} onChange={(e) => setRotate(Number(e.target.value))} className="wiki-range" /></label>
       <svg viewBox="0 0 100 100" className="wiki-svg-demo" role="img" aria-label="Swerve module vectors">
         <rect x="20" y="20" width="60" height="60" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" />
         {modules.map((module, index) => (
@@ -233,6 +232,7 @@ function SwerveDemo() {
           </g>
         ))}
       </svg>
+      <p className="wiki-demo-note">Relative speeds, left to right from the top row, are {modules.map(m => Math.hypot(m.sx,m.sy).toFixed(1)).join(', ')}. Set rotation to zero to compare pure translation.</p>
     </DemoShell>
   )
 }
@@ -260,15 +260,15 @@ function PidDemo() {
 
 function StereoDemo() {
   const [disparity, setDisparity] = useState(28)
-  const depth = Math.round(1200 / disparity)
+  const depth = (84 / disparity).toFixed(2)
   return (
     <DemoShell title="Larger disparity means a closer object">
       <label className="wiki-label">Pixel disparity<input type="range" min="8" max="64" value={disparity} onChange={(e) => setDisparity(Number(e.target.value))} className="wiki-range" /></label>
       <div className="wiki-stereo">
-        <div><span style={{ left: `${45 - disparity / 4}%` }} />Left camera</div>
-        <div><span style={{ left: `${45 + disparity / 4}%` }} />Right camera</div>
+        <div><span style={{ left: `${45 + disparity / 4}%` }} />Left camera</div>
+        <div><span style={{ left: `${45 - disparity / 4}%` }} />Right camera</div>
       </div>
-      <p className="wiki-demo-note">Estimated depth index: <strong>{depth}</strong>. The exact unit depends on focal length and baseline calibration.</p>
+      <p className="wiki-demo-note">At {disparity} pixels, depth is <strong>{depth} m</strong>. Divide 700 pixels × 0.12 m by the disparity.</p>
     </DemoShell>
   )
 }
@@ -319,7 +319,7 @@ function QBinomialDemo() {
       <label className="wiki-label">q value <output>{q}</output><input type="range" min="1" max="5" value={q} onChange={(e) => setQ(Number(e.target.value))} className="wiki-range" /></label>
       <div className="wiki-bar-chart">
         {values.map((value, index) => (
-          <div key={index}><span style={{ height: `${Math.min(100, value * 4)}%` }} /><b>[{index}]q = {value}</b></div>
+          <div key={index}><span style={{ height: `${100 * value / values[5]}%` }} /><b>[{index}]q = {value}</b></div>
         ))}
       </div>
     </DemoShell>
@@ -337,10 +337,10 @@ function ApiBackoffDemo() {
   return (
     <DemoShell title="Backoff spaces retries so a failing API can recover">
       <label className="wiki-label">Failed attempts before success<input type="range" min="1" max="6" value={failures} onChange={(e) => setFailures(Number(e.target.value))} className="wiki-range" /></label>
-      <label className="wiki-label">Jitter amount<input type="range" min="0" max="60" value={jitter} onChange={(e) => setJitter(Number(e.target.value))} className="wiki-range" /></label>
+      <label className="wiki-label">Jitter · {jitter}% (fixed example draws)<input type="range" min="0" max="60" value={jitter} onChange={(e) => setJitter(Number(e.target.value))} className="wiki-range" /></label>
       <div className="wiki-bar-chart">
         {waits.map((wait, index) => (
-          <div key={index}><span style={{ height: `${Math.max(6, wait * 3)}%`, opacity: wait ? 1 : 0.25 }} /><b>{wait ? `${wait.toFixed(1)}s` : 'success'}</b></div>
+          <div key={index}><span style={{ height: `${100 * wait / Math.max(...waits)}%`, opacity: wait ? 1 : 0.25 }} /><b>{wait ? `${wait.toFixed(1)}s` : '—'}</b></div>
         ))}
       </div>
     </DemoShell>
@@ -350,51 +350,48 @@ function ApiBackoffDemo() {
 function EconomicSeriesDemo() {
   const [normalize, setNormalize] = useState(true)
   const series = [
-    { name: 'CPI', values: [100, 104, 111, 119, 126, 132] },
-    { name: 'Unemployment', values: [6.1, 5.4, 4.1, 6.8, 4.7, 3.9] },
-    { name: 'Fed Funds', values: [0.25, 0.5, 1.75, 0.25, 2.5, 5.25] },
-  ]
-  const points = series.map((line) => {
-    const min = Math.min(...line.values)
-    const max = Math.max(...line.values)
-    return line.values.map((value, index) => {
-      const scaled = normalize ? (value - min) / Math.max(1, max - min) : value / Math.max(...line.values)
-      return `${index * 20},${82 - scaled * 62}`
-    }).join(' ')
-  })
+    { name: 'A', values: [200, 204, 202, 208, 210] },
+    { name: 'B', values: [50, 51, 53, 52, 55] },
+  ].map(({ name, values }) => ({
+    name, values: values.map(value => normalize ? 100 * value / values[0] : value),
+  }))
+  const low = normalize ? 98 : 0
+  const high = normalize ? 112 : 220
+  const points = series.map(line => line.values.map((value, i) =>
+    `${5 + i * 22},${56 - 50 * (value - low) / (high - low)}`
+  ).join(' '))
   return (
-    <DemoShell title="Normalization lets unlike economic series share a visual frame">
+    <DemoShell title="Which series grew faster?">
       <div className="wiki-segmented">
-        <button onClick={() => setNormalize(true)} aria-pressed={normalize} className={normalize ? 'active' : ''}>Indexed</button>
-        <button onClick={() => setNormalize(false)} aria-pressed={!normalize} className={!normalize ? 'active' : ''}>Raw scale</button>
+        <button onClick={() => setNormalize(true)} aria-pressed={normalize} className={normalize ? 'active' : ''}>Start at 100</button>
+        <button onClick={() => setNormalize(false)} aria-pressed={!normalize} className={!normalize ? 'active' : ''}>Raw values</button>
       </div>
-      <svg viewBox="0 0 105 90" className="wiki-svg-demo" role="img" aria-label="Economic series chart">
-        {points.map((point, index) => <polyline key={series[index].name} points={point} fill="none" stroke={['#84a9ff', '#d1bf8a', '#c15353'][index]} strokeWidth="2.5" />)}
+      <svg viewBox="0 0 106 62" className="wiki-svg-demo" role="img" aria-label={`Two example series on a shared scale from ${low} to ${high}`}>
+        {points.map((point, index) => (
+          <g key={series[index].name} fill="currentColor">
+            <polyline points={point} fill="none" stroke={index ? '#cd9241' : '#779fff'} strokeWidth="1.5" />
+            <text x="95" y={56 - 50 * (series[index].values[4] - low) / (high - low)} fontSize="5">{series[index].name}</text>
+          </g>
+        ))}
       </svg>
-      <div className="wiki-mini-legend">{series.map((line, index) => <span key={line.name}><i style={{ background: ['#84a9ff', '#d1bf8a', '#c15353'][index] }} />{line.name}</span>)}</div>
+      <p className="wiki-demo-note">{series.map(line => `${line.name} goes from ${line.values[0]} to ${Math.round(line.values[4])}`).join('. ')}. {normalize ? 'Each series is divided by its first value and multiplied by 100.' : 'These illustrative series start at different levels.'}</p>
     </DemoShell>
   )
 }
 
 function ScheduleGridDemo() {
-  const [campusWeight, setCampusWeight] = useState(40)
-  const [gapWeight, setGapWeight] = useState(55)
-  const days = ['M', 'T', 'W', 'Th', 'F']
-  const slots = Array.from({ length: 30 }, (_, index) => {
-    const day = index % 5
-    const row = Math.floor(index / 5)
-    const busy = (day + row + Math.round(campusWeight / 25)) % 4 === 0 || (row === 2 && day < 3)
-    const preferred = !busy && Math.abs(day - row) * 14 < gapWeight
-    return { busy, preferred }
-  })
+  const [travel, setTravel] = useState(15)
+  const [gap, setGap] = useState(10)
+  const slack = gap - travel
   return (
-    <DemoShell title="A schedule generator balances conflicts, gaps, and travel constraints">
-      <label className="wiki-label">Campus travel penalty<input type="range" min="0" max="100" value={campusWeight} onChange={(e) => setCampusWeight(Number(e.target.value))} className="wiki-range" /></label>
-      <label className="wiki-label">Gap avoidance<input type="range" min="0" max="100" value={gapWeight} onChange={(e) => setGapWeight(Number(e.target.value))} className="wiki-range" /></label>
-      <div className="wiki-schedule-grid">
-        {days.map((day) => <b key={day}>{day}</b>)}
-        {slots.map((slot, index) => <span key={index} className={slot.busy ? 'blocked' : slot.preferred ? 'preferred' : ''} />)}
-      </div>
+    <DemoShell title="Can you get to the next class on time?">
+      <label className="wiki-label">Travel time · {travel} min
+        <input type="range" min="0" max="40" value={travel} onChange={event => setTravel(Number(event.target.value))} className="wiki-range" />
+      </label>
+      <label className="wiki-label">Gap between classes · {gap} min
+        <input type="range" min="0" max="40" value={gap} onChange={event => setGap(Number(event.target.value))} className="wiki-range" />
+      </label>
+      <p className="wiki-demo-note"><strong>{slack < 0 ? `${-slack} min late` : slack === 0 ? 'Exactly on time' : `${slack} min to spare`}</strong> · The trip fits when the gap is at least as long as the travel time.</p>
     </DemoShell>
   )
 }
@@ -501,14 +498,18 @@ function HpcQueueDemo() {
 function LoggingReplayDemo() {
   const [tick, setTick] = useState(55)
   const sensor = Math.sin(tick / 12) * 35 + 50
-  const output = Math.max(0, Math.min(100, sensor + Math.cos(tick / 9) * 18))
+  const [gain, setGain] = useState(2)
+  const error = 60 - sensor
+  const output = gain * error
   return (
     <DemoShell title="Log replay turns recorded inputs into repeatable debugging">
       <label className="wiki-label">Replay timestamp<input type="range" min="0" max="100" value={tick} onChange={(e) => setTick(Number(e.target.value))} className="wiki-range" /></label>
+      <label className="wiki-label">Replay gain · {gain}<input type="range" min="1" max="4" value={gain} onChange={e => setGain(Number(e.target.value))} className="wiki-range" /></label>
+      <p className="wiki-demo-note">Hold the timestamp fixed. Both controllers see the same sample from a synthetic log and multiply the error from 60 by their gain.</p>
       <div className="wiki-replay-panel">
         <div><strong>{sensor.toFixed(1)}</strong><span>sensor input</span></div>
-        <div><strong>{output.toFixed(1)}</strong><span>code output</span></div>
-        <div><strong>{Math.abs(output - sensor).toFixed(1)}</strong><span>derived signal</span></div>
+        <div><strong>{output.toFixed(1)}</strong><span>new command</span></div>
+        <div><strong>{error.toFixed(1)}</strong><span>original command (gain 1)</span></div>
       </div>
     </DemoShell>
   )

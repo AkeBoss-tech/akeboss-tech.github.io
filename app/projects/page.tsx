@@ -33,7 +33,9 @@ export default function ProjectsPage() {
       <LlmMarkdown content={llmMarkdown} />
       <section className="max-w-4xl">
         <h1 className="text-5xl text-text sm:text-7xl">Projects.</h1>
-        <p className="mt-3 max-w-2xl text-text-soft">Things I&apos;m building and exploring.</p>
+        <p className="mt-3 max-w-2xl leading-7 text-text-soft">
+          Software, research, and experiments from Rutgers and beyond.
+        </p>
       </section>
 
       <ProjectFeedSearch favoriteProjects={favoriteProjects} recentProjects={recentProjects} />

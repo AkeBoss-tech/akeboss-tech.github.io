@@ -158,7 +158,11 @@ export function getProjects(): Project[] {
     const { data, content } = matter(raw)
     const featured = data.featured === true || data.featured === 'true'
     const favorite = data.favorite === true || data.favorite === 'true' || featured
-    const image = stripQuotes(data.image)
+    const cover = stripQuotes(data.image)
+    const image = file === 'school-projects.md' ? ''
+      : file === 'calculus-generator.md' ? '/images/portfolio/derivative.png'
+      : file === 'scarlet-sync.md' ? '/images/portfolio/scarlet-sync/generated-schedule.jpg'
+      : cover
     return {
       slug: file.replace(/\.md$/, ''),
       title: stripQuotes(data.title),
@@ -192,7 +196,7 @@ export function getPosts(): Post[] {
       title: stripQuotes(data.title),
       excerpt: stripQuotes(data.excerpt || ''),
       date: stripQuotes(data.date),
-      image: stripQuotes(data.image),
+      image: /-hero\.png$/.test(data.image || '') ? undefined : stripQuotes(data.image),
       mediaImages: extractImages(content, stripQuotes(data.image)),
       tags: parseTags(data.tags),
       content,

@@ -3,6 +3,18 @@
   "slug": "advantagekit-logging-simulation-separation",
   "title": "AdvantageKit Logging and Simulation Separation",
   "subtitle": "Separate hardware access from control logic so one robot program can run with real, simulated, or replayed inputs.",
+  "lesson": {
+    "question": "What can a replay actually prove?",
+    "idea": "A replay feeds recorded sensor readings into a different version of the control code. That makes the first disagreement especially useful. Both versions saw the same input, so you can inspect which decision changed.",
+    "prompt": "A replay commands more power to a slow wheel. What have you established?",
+    "choices": [
+      "The controller changed its output",
+      "The wheel recovered its speed"
+    ],
+    "correct": 0,
+    "reason": "The recorded wheel speed stays fixed throughout replay. To see the effect of the new command, you need a model that responds to it or a new run.",
+    "demo": true
+  },
   "domain": "Robotics",
   "difficulty": "Intermediate",
   "summary": "Team 1257 adopted AdvantageKit to analyze robot behavior in AdvantageScope and to improve the separation between real hardware and simulation. The core idea is an IO boundary: acquire and log inputs once per loop, then let deterministic control logic consume that snapshot.",

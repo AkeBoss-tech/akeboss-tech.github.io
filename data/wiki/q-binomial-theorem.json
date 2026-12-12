@@ -3,6 +3,17 @@
   "slug": "q-binomial-theorem",
   "title": "The q-Binomial Theorem",
   "subtitle": "The finite q-binomial theorem expands a product whose choices carry position-dependent q-weights.",
+  "lesson": {
+    "question": "Why does the second coefficient start with q?",
+    "idea": "In the product (1 + t)(1 + qt)(1 + q²t), a term in t² must select two different factors. The smallest possible sum of their exponents is 0 + 1. That explains the extra power of q in the finite identity.",
+    "prompt": "What is the coefficient of t² in this product?",
+    "choices": [
+      "1 + q + q²",
+      "q + q² + q³"
+    ],
+    "correct": 1,
+    "reason": "The possible exponent pairs are (0,1), (0,2) and (1,2). At q = 1 both proposed answers equal three, so checking only the ordinary binomial limit misses the error."
+  },
   "domain": "Math",
   "difficulty": "Advanced",
   "summary": "The DRP project connects elementary symmetric functions, q-analogues, Gaussian binomial coefficients, and the finite q-binomial theorem.",

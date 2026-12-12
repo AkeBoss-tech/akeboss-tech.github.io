@@ -3,6 +3,18 @@
   "slug": "source-grounded-ai-wikis",
   "title": "Source-Grounded AI Wikis",
   "subtitle": "An AI wiki is useful when every explanation remains tied to the material that produced it.",
+  "lesson": {
+    "question": "Which sentence needs a new citation after a slide changes?",
+    "idea": "A page can mix a definition from a textbook with a deadline from lecture slides. Tracking evidence per claim lets an editor revisit the affected sentence while preserving material supported by other sources.",
+    "prompt": "The instructor revises an assignment date. Which claim needs review first?",
+    "choices": [
+      "The deadline drawn from the slides",
+      "The unchanged textbook definition"
+    ],
+    "correct": 0,
+    "reason": "Follow the dependency from the revised slide to the claim it supports. A page-level bibliography alone leaves that connection for the reader to reconstruct.",
+    "demo": true
+  },
   "domain": "AI education",
   "difficulty": "Foundational",
   "summary": "Lykke turns Canvas course content into generated wiki pages, flashcards, quizzes, and study artifacts.",

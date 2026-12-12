@@ -1,6 +1,6 @@
 ---
 title: "FBLA Portfolio Making Android App"
-excerpt: "An Android app for people to make and share portfolios!"
+excerpt: "An Android app for creating and sharing portfolios of school, work, and extracurricular experiences."
 image: "/images/portfolio/android/title.png"
 collection: portfolio
 date: 2023-12-16
