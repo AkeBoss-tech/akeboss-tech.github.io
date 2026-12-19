@@ -158,7 +158,7 @@ const research = [
     ],
   },
   {
-    title: 'Kwan Lab, Rutgers Cancer Institute of New Jersey',
+    title: 'Kwan Lab, W.M. Keck Center for Collaborative Neuroscience',
     href: 'https://sites.rutgers.edu/kwan-lab/',
     logo: '/school-logos/rutgers-block-r.svg',
     logoTileStyle: {
