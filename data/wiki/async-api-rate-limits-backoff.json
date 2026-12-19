@@ -3,6 +3,18 @@
   "slug": "async-api-rate-limits-backoff",
   "title": "Async API Clients with Rate Limits and Backoff",
   "subtitle": "Reliable API clients treat failure as a flow-control signal, not just an exception to retry immediately.",
+  "lesson": {
+    "question": "Why do retries sometimes prolong an outage?",
+    "idea": "When clients fail together and wait the same amount of time, they recreate the original burst. Backoff reduces the frequency of attempts. Jitter spreads them across time.",
+    "prompt": "One hundred workers all fail at noon. Which policy breaks the next synchronized burst?",
+    "choices": [
+      "Double every delay from one to two seconds",
+      "Sample each delay independently within the allowed window"
+    ],
+    "correct": 1,
+    "reason": "With the fixed delay, all 100 workers still wake at the same instant. Random timing reduces that peak. A retry budget separately limits total work.",
+    "demo": true
+  },
   "domain": "API engineering",
   "difficulty": "Intermediate",
   "summary": "The Grokipedia API project includes async support, retries, exponential backoff, caching, and rate-limit handling.",

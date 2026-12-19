@@ -1,12 +1,15 @@
 ---
 title: "SLM Optimization & Post-Training (GSM8k)"
-excerpt: "Fine-tuning and deploying small language models (SLMs) on the Rutgers High Performance Computing (Amarel) cluster for optimal math reasoning capabilities."
+excerpt: "Experiments testing how model size and additional training affect small AI models on math word problems."
 image: "/images/portfolio/llm-research/image.png"
 collection: portfolio
 date: 2025-08-22
 tags: [AI, Research, Infrastructure]
 rank: 5
 ---
+
+For example, a model might answer a short arithmetic question correctly but struggle with a word problem that requires several steps. I use those problems to explore what changes when a smaller model receives additional training.
+
 
 <img src='/images/portfolio/llm-research/image.png' width='100%' align='center'>
 

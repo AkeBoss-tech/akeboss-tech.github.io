@@ -1,12 +1,15 @@
 ---
 title: "Trace-Supervised Dual-Arm TAMP"
-excerpt: "A research system for dual-arm task and motion planning where traces train feasibility, scheduling, and duration guidance while motion checking remains the final verifier."
+excerpt: "Research into helping a two-armed robot choose promising plans before running costly movement and collision checks."
 image: "/images/portfolio/tamp-research/hero.svg"
 collection: portfolio
 tags: [AI, Robotics, Research, Infrastructure]
 rank: 5
 date: 2026-06-15
 ---
+
+For example, two robot arms might each have a valid route to an object but collide when moving together. This research asks whether earlier planning signals can help avoid spending time on combinations that will fail.
+
 
 <img src='/images/portfolio/tamp-research/hero.svg' width='100%' align='center'>
 

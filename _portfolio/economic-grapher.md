@@ -1,6 +1,6 @@
 ---
 title: "Economic Series Plotter"
-excerpt: "A plotter for FED and BLS data"
+excerpt: "A shared tool for turning Federal Reserve and labor statistics data into consistently formatted charts."
 image: "/images/portfolio/vis/economic-plotter.png"
 collection: portfolio
 date: 2024-11-14

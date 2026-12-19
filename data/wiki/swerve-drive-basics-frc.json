@@ -3,6 +3,18 @@
   "slug": "swerve-drive-basics-frc",
   "title": "Swerve Drive Basics for FRC Robots",
   "subtitle": "A swerve drivetrain independently steers and drives each wheel module so the chassis can translate and rotate at the same time.",
+  "lesson": {
+    "question": "Why do the wheels turn at different speeds in a curve?",
+    "idea": "Every module shares the chassis translation. Rotation adds a velocity that depends on each module’s position. Adding the two vectors can accelerate one side while slowing the other.",
+    "prompt": "A robot spins in place. Which module needs greater linear speed at the same angular rate?",
+    "choices": [
+      "The one farther from the rotation center",
+      "The one closer to the center"
+    ],
+    "correct": 0,
+    "reason": "The outer module covers a longer arc in the same time. If the center moves onto one module, that module’s rotational contribution falls to zero.",
+    "demo": true
+  },
   "domain": "Robotics",
   "difficulty": "Intermediate",
   "summary": "Team 1257's 2024 writing describes its first season with swerve, including simulation, module zeroing, template mismatches, field-relative controls, autonomous paths, and log-based troubleshooting. This page builds the drivetrain mental model from chassis motion through module states and back to pose estimation.",

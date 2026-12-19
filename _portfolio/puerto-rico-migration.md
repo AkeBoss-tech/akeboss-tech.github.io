@@ -1,6 +1,6 @@
 ---
 title: "Economic Drivers of Puerto Rican Migration"
-excerpt: "A data-driven interactive web experience analyzing Puerto Rican migration patterns from 1950 to 2024, combining quantitative census data with literary narratives."
+excerpt: "An interactive history of Puerto Rican migration, pairing population and economic data with literary context."
 image: "/images/portfolio/puerto-rico/median-income-comparison.png"
 collection: portfolio
 date: 2025-04-18

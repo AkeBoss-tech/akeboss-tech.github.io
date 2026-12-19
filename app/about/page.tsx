@@ -1,3 +1,4 @@
+import { SiteIcon } from '@/components/site-icon'
 import { LlmMarkdown } from '@/components/llm-markdown'
 import { ResponsiveImage } from '@/components/responsive-image'
 import Link from 'next/link'
@@ -41,21 +42,33 @@ export default function AboutPage() {
 
         <div>
           <p className="eyebrow">About</p>
-          <h1 className="mt-4 text-5xl text-text sm:text-7xl">Builder, researcher, operator.</h1>
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-text-muted">
-            I like turning messy systems into tools people can actually use.
-          </p>
-          <p className="mt-5 max-w-3xl text-base leading-8 text-text-muted">
-            I study Computer Science and Mathematics at Rutgers, and most of my work sits between engineering, research, and product.
+          <h1 className="mt-4 text-5xl text-text sm:text-7xl">Hi, I&apos;m Akash.</h1>
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-text-muted">
+            I study CS and Math at Rutgers. I like turning messy systems into tools people actually use.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/story" className="rounded-full border border-white/12 bg-white/[0.04] px-5 py-3 text-sm text-text-muted hover:border-white/25 hover:text-text">
+            <Link href="/story" className="rounded-full border border-text/12 bg-text/[0.04] px-5 py-3 text-sm text-text-muted hover:border-text/25 hover:text-text">
               Read the timeline
             </Link>
-            <Link href="/projects" className="rounded-full border border-white/12 bg-white/[0.04] px-5 py-3 text-sm text-text-muted hover:border-white/25 hover:text-text">
+            <Link href="/projects" className="rounded-full border border-text/12 bg-text/[0.04] px-5 py-3 text-sm text-text-muted hover:border-text/25 hover:text-text">
               Browse projects
             </Link>
           </div>
+        </div>
+      </section>
+      <section className="photo-notes">
+        <h2>From the field</h2>
+        <div>
+          {[
+            ['/writing/robotics-development', '/images/posts/frc24/comp/image5.jpg', 'Programming with Team 1257'],
+            ['/projects/tamp-research', '/images/homepage/arc-lab/setup.png', 'Planning for two robot arms'],
+            ['/experience/new-york-life', '/images/homepage/2026-05-29/nyl.avif', 'Applied AI at New York Life'],
+          ].map(([href, src, title]) => (
+            <Link key={href} href={href}>
+              <ResponsiveImage src={src} alt="" sizes="(max-width: 740px) 88vw, 360px" />
+              {title} <SiteIcon name="diagonal" />
+            </Link>
+          ))}
         </div>
       </section>
     </div>

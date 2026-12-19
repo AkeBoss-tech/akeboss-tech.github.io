@@ -1,6 +1,6 @@
 ---
 title: "HiC-TAD-Library — 3D Genome Analysis & AI-Powered Enhancer Design"
-excerpt: "A Python toolkit for analyzing 3D chromatin architecture from Hi-C data, with AlphaGenome AI integration for in-silico structural variant prediction and synthetic enhancer design"
+excerpt: "A research toolkit for exploring how DNA folds and predicting how deleting a stretch of DNA could change nearby interactions."
 image: "/images/portfolio/hic-tad/hero.png"
 collection: portfolio
 date: 2025-09-16
@@ -10,7 +10,9 @@ rank: 3
 
 <img src='/images/portfolio/hic-tad/hero.png' width='100%' align='center'>
 
-Your DNA isn't just a linear sequence—it's folded into a precise 3D architecture that controls which genes get turned on, in which cells, at which times. The fundamental units of this architecture are **Topologically Associating Domains (TADs)**: megabase-scale chromosomal neighborhoods where DNA sequences interact far more with each other than with the rest of the genome. When TAD boundaries break down—through mutations, deletions, or structural rearrangements—genes can come under the control of the wrong enhancers, often with catastrophic consequences. This project is a comprehensive Python library for visualizing and analyzing that architecture, extended with Google DeepMind's **AlphaGenome AI** for predicting what happens when you delete specific genomic sequences.
+Think of DNA as a long string folded into neighborhoods. Parts of the string that are far apart along its length can end up close together. **HiC-TAD-Library** helps researchers visualize those contacts, find neighborhood boundaries, and explore predictions about what happens when a stretch of DNA is removed.
+
+For example, a researcher can compare a predicted contact map before and after a deletion to ask whether two neighboring regions interact more. That is a computational prediction to investigate, rather than a measured result from a lab experiment. The technical term for these neighborhoods is **topologically associating domains (TADs)**.
 
 <p align="center">
   <strong><a href="https://github.com/AkeBoss-tech/HiC-TAD-Library" target="_blank" rel="noopener noreferrer">View on GitHub</a></strong>

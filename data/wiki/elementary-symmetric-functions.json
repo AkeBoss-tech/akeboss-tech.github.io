@@ -3,6 +3,17 @@
   "slug": "elementary-symmetric-functions",
   "title": "Elementary Symmetric Functions",
   "subtitle": "Elementary symmetric functions collect every square-free product of a fixed degree into one permutation-invariant polynomial.",
+  "lesson": {
+    "question": "What does a coefficient remember about a choice?",
+    "idea": "In a product of factors of the form (1 + xt), choosing xt marks one selected variable. A term containing t² therefore selects two distinct factors. Adding those terms gives the second elementary symmetric function.",
+    "prompt": "What is the coefficient of t² in (1 + 2t)(1 + 3t)(1 + 5t)?",
+    "choices": [
+      "31",
+      "30"
+    ],
+    "correct": 0,
+    "reason": "The three pairs contribute 6, 10 and 15. Their sum is 31. The product 30 uses all three factors and belongs to t³."
+  },
   "domain": "Math",
   "difficulty": "Advanced",
   "summary": "The DRP project uses elementary symmetric functions as the bridge from symmetric polynomials to the finite q-binomial theorem.",

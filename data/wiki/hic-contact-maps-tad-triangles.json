@@ -3,6 +3,18 @@
   "slug": "hic-contact-maps-tad-triangles",
   "title": "Hi-C Contact Maps and TAD Triangles",
   "subtitle": "A Hi-C map turns an ensemble of ligation events into a binned view of how often genomic regions were near one another.",
+  "lesson": {
+    "question": "Why does a square of contacts look like a triangle?",
+    "idea": "A contact matrix has the same genomic coordinates along both axes. Swapping a pair reflects it across the diagonal. Displaying one half removes the mirrored copy, so a square of strong internal contacts becomes a triangle.",
+    "prompt": "A bright region has a matching reflection across the diagonal. How many independent observations do those mirrored cells represent for one pair?",
+    "choices": [
+      "Two",
+      "One"
+    ],
+    "correct": 1,
+    "reason": "Both cells describe the same pair in opposite order. Treating them as independent would double-count the evidence.",
+    "demo": true
+  },
   "domain": "Computational biology",
   "difficulty": "Advanced",
   "summary": "Read Hi-C matrices as resolution- and normalization-dependent measurements, recognize why self-interacting domains form triangles, and distinguish structural hypotheses from experimental conclusions.",

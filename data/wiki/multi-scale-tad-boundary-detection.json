@@ -3,6 +3,17 @@
   "slug": "multi-scale-tad-boundary-detection",
   "title": "Multi-Scale TAD Boundary Detection",
   "subtitle": "A boundary call is stronger when its insulation pattern persists across justified window sizes, resolutions, and replicates.",
+  "lesson": {
+    "question": "Why does a boundary move when the window gets wider?",
+    "idea": "A narrow window describes nearby contacts. A wider window mixes in more distant pairs and can reveal a broader pattern. Two scales can therefore give different answers about the same neighborhood.",
+    "prompt": "A dip appears only at the smallest window. Which description is justified?",
+    "choices": [
+      "A stable boundary at every scale",
+      "A local feature at the tested scale"
+    ],
+    "correct": 1,
+    "reason": "The larger windows did not reproduce the dip. Report the scale and compare coverage before interpreting the difference as a biological change."
+  },
   "domain": "Computational biology",
   "difficulty": "Advanced",
   "summary": "Understand insulation and directionality signals, sweep analysis scale without confusing it with map resolution, and turn boundary persistence into calibrated evidence rather than a binary verdict.",

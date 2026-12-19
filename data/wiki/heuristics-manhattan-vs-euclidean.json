@@ -3,6 +3,18 @@
   "slug": "heuristics-manhattan-vs-euclidean",
   "title": "Heuristics: Manhattan vs Euclidean Distance",
   "subtitle": "A heuristic is a guess about remaining cost; the right guess depends on how movement is allowed.",
+  "lesson": {
+    "question": "When is straight-line distance too optimistic to help?",
+    "idea": "A lower bound can be correct yet give weak guidance. On a four-direction grid, horizontal and vertical moves cost separate steps. Manhattan distance counts both even when the straight-line estimate cuts across the diagonal.",
+    "prompt": "A destination is four columns and three rows away. With unit steps and no diagonals, which lower bound is tighter?",
+    "choices": [
+      "5 steps",
+      "7 steps"
+    ],
+    "correct": 1,
+    "reason": "Every path must cover all seven unit moves. The straight-line distance of five is safe but weaker. Allow cheap diagonal steps and the seven-step guarantee can disappear.",
+    "demo": true
+  },
   "domain": "Algorithms",
   "difficulty": "Foundational",
   "summary": "The path finder project supports taxicab and Euclidean heuristics, making this a natural comparison page.",

@@ -62,6 +62,15 @@ export type WikiVisualExperience = {
 }
 
 export type WikiPage = {
+  lesson: {
+    question: string
+    idea: string
+    prompt: string
+    choices: [string, string]
+    correct: 0 | 1
+    reason: string
+    demo?: boolean
+  }
   schemaVersion: 2
   slug: string
   title: string

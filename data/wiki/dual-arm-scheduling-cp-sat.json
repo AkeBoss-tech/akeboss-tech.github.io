@@ -3,6 +3,17 @@
   "slug": "dual-arm-scheduling-cp-sat",
   "title": "Dual-Arm Scheduling with CP-SAT",
   "subtitle": "A dual-arm robot needs more than an action list; it needs a schedule that respects resources, precedence, and collision risk.",
+  "lesson": {
+    "question": "When does doing two jobs at once save no time?",
+    "idea": "A handoff makes both arms wait for the slower prerequisite. Shortening a task that already finishes early leaves the handoff time unchanged. This is how a critical path shows up in a schedule.",
+    "prompt": "Two independent tasks take 3 and 2 seconds. Both must finish before handoff. How much sooner can it start if the second task takes 1 second?",
+    "choices": [
+      "One second earlier",
+      "No earlier"
+    ],
+    "correct": 1,
+    "reason": "The later finish remains at 3 seconds. Speeding up the first task by one second instead would bring both finishes to 2 seconds."
+  },
   "domain": "Robotics planning",
   "difficulty": "Advanced",
   "summary": "The TAMP roadmap compares greedy scheduling with an OR-Tools CP-SAT formulation before motion verification.",

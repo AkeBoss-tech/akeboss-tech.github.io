@@ -3,6 +3,17 @@
   "slug": "field-relative-vs-robot-relative-driving",
   "title": "Field-Relative vs Robot-Relative Driving",
   "subtitle": "The same joystick vector means different motion depending on the coordinate frame in which it is interpreted.",
+  "lesson": {
+    "question": "Why does the same joystick command move different wheels?",
+    "idea": "Field-relative control holds the requested direction fixed on the floor. The controller rotates that request into the robot’s frame as its heading changes. The driver can keep pointing forward while the robot moves sideways relative to its chassis.",
+    "prompt": "The robot faces 90° left of field forward. Which way is field forward in robot coordinates?",
+    "choices": [
+      "To its left",
+      "To its right"
+    ],
+    "correct": 1,
+    "reason": "Imagine standing on the robot facing left. The original forward direction is now on your right. Rotating the command by the negative heading produces the same result."
+  },
   "domain": "Robotics",
   "difficulty": "Intermediate",
   "summary": "Robot-relative commands rotate with the chassis; field-relative commands remain aligned to the field and must be transformed using the robot's heading. The distinction affects teleoperation, autonomous control, debugging, and driver recovery when heading is wrong.",
